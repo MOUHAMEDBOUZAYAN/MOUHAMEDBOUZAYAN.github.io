@@ -6,8 +6,9 @@
 <title>Mohamed Bouzayan — Web Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter+Tight:wght@500;600;700&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Oswald:wght@500;600;700&family=Phudu:wght@300..900&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cursor.css">
+<link rel="stylesheet" href="preloader.css">
 <style>
   :root {
     --bg: #0a0a0a;
@@ -176,172 +177,113 @@
     position: relative;
     min-height: 100vh;
     min-height: 100dvh;
+    background: #070707;
+    color: #fff;
     overflow: hidden;
-    background: #120908;
+    padding: calc(var(--nav-h) + 12px) clamp(20px, 4.2vw, 56px) 0;
   }
 
-  .home-hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 52% 58% at 50% 40%, rgba(110, 42, 30, 0.72) 0%, rgba(55, 22, 16, 0.35) 42%, transparent 68%),
-      radial-gradient(ellipse 100% 85% at 50% 100%, #2b1410 0%, #150b09 50%, #0a0605 100%);
+  .home-hero-stage {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - var(--nav-h) - 12px);
+    min-height: calc(100dvh - var(--nav-h) - 12px);
   }
 
-  .home-hero-name-wrap {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    padding: 0 clamp(10px, 1.8vw, 20px) clamp(6px, 1.2vh, 16px);
-    overflow: visible;
-    pointer-events: none;
+  .home-hero-top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .home-hero-roles {
+    list-style: none;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.8vw, 2.55rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .home-hero-blurb {
+    max-width: 34ch;
+    text-align: right;
+    font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.62);
   }
 
   .home-hero-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.4rem, 10.5vw, 9rem);
-    line-height: 0.84;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-align: center;
-    white-space: nowrap;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .home-hero-portrait-wrap {
     position: absolute;
     left: 50%;
-    bottom: clamp(-56px, -7vh, -20px);
-    transform: translateX(-50%) translateY(4%);
-    z-index: 2;
+    top: 54%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-variation-settings: 'opsz' 96, 'wdth' 88;
+    font-weight: 800;
+    font-size: clamp(3.6rem, 13.4vw, 12.2rem);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: #ff2a1a;
     pointer-events: none;
-    width: clamp(420px, 68vw, 920px);
+    user-select: none;
   }
 
-  .home-hero-portrait-glow {
+  .home-hero-name-inner,
+  .home-hero-name-inner span {
+    display: block;
+  }
+
+  .home-hero-name-inner span {
+    white-space: nowrap;
+  }
+
+  .home-hero-name::after {
+    content: '';
     position: absolute;
-    inset: 5% -8% -8%;
-    background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(255, 80, 60, 0.18) 0%, transparent 68%);
-    z-index: 0;
-    pointer-events: none;
+    left: 8%;
+    right: 8%;
+    bottom: -8%;
+    height: 42%;
+    background: radial-gradient(ellipse at center, rgba(255, 42, 26, 0.38), transparent 70%);
+    filter: blur(18px);
+    z-index: -1;
   }
 
   .home-hero-portrait {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: min(92vh, 980px);
-    object-fit: contain;
-    object-position: bottom center;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
-  }
-
-  .home-hero-content {
     position: absolute;
-    inset: calc(var(--nav-h) + 12px) clamp(24px, 4vw, 48px) clamp(160px, 26vh, 300px);
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
     z-index: 3;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(24px, 4vw, 48px);
+    height: min(86vh, 900px);
+    width: auto;
     pointer-events: none;
   }
 
-  .home-hero-content a,
-  .home-hero-content button {
-    pointer-events: auto;
+  .home-hero-portrait img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: min(92vw, 560px);
+    object-fit: contain;
+    object-position: center bottom;
   }
 
-  .home-hero-tagline {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 3.2vw, 2.65rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-    color: #fff;
-    max-width: 11ch;
+  .home-hero-roles,
+  .home-hero-blurb,
+  .home-hero-name-inner,
+  .home-hero-portrait-inner {
     opacity: 0;
-    transform: translateY(24px);
-  }
-
-  .home-hero-right {
-    justify-self: end;
-    max-width: 340px;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  .home-hero-desc {
-    font-size: clamp(0.9rem, 1.25vw, 1rem);
-    line-height: 1.65;
-    color: rgba(255, 255, 255, 0.78);
-  }
-
-  .home-hero-cta {
-    display: inline-flex;
-    align-items: center;
-    margin-top: 24px;
-    transition: transform 0.35s var(--ease);
-  }
-
-  .home-hero-cta:hover { transform: translateY(-2px); }
-
-  .home-hero-cta-pill {
-    padding: 13px 28px;
-    border: 1.5px solid var(--accent);
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.92rem;
-    letter-spacing: -0.01em;
-    color: var(--accent);
-    background: transparent;
-    transition: background 0.3s var(--ease), color 0.3s var(--ease);
-  }
-
-  .home-hero-cta:hover .home-hero-cta-pill {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .home-hero-cta-icon {
-    flex-shrink: 0;
-    width: 50px;
-    height: 50px;
-    margin-left: -8px;
-    border-radius: 50%;
-    background: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #0a0a0a;
-    transition: transform 0.35s var(--ease);
-  }
-
-  .home-hero-cta:hover .home-hero-cta-icon {
-    transform: rotate(-8deg) scale(1.05);
-  }
-
-  .home-hero-cta-icon svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   @media (max-width: 900px) {
@@ -354,40 +296,32 @@
     .nav-inner { padding: 0 20px; }
     .nav-email { display: none; }
 
-    .home-hero-content {
-      inset: calc(var(--nav-h) + 8px) 24px clamp(140px, 22vh, 220px);
-      grid-template-columns: 1fr;
-      align-items: start;
-      gap: 28px;
+    .home-hero-top {
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .home-hero-right {
-      justify-self: start;
-      max-width: 100%;
-    }
-
-    .home-hero-portrait-wrap {
-      width: clamp(320px, 88vw, 540px);
-      bottom: clamp(-36px, -5vh, -12px);
-      transform: translateX(-50%) translateY(3%);
+    .home-hero-blurb {
+      text-align: left;
+      max-width: 42ch;
     }
 
     .home-hero-name {
-      white-space: normal;
-      font-size: clamp(2rem, 12vw, 3.6rem);
-      line-height: 0.9;
+      top: 50%;
+      font-size: clamp(2.6rem, 14.2vw, 5.8rem);
+    }
+
+    .home-hero-portrait {
+      height: min(62vh, 560px);
     }
   }
 
-  @media (max-width: 640px) {
-    .home-hero-cta-pill {
-      padding: 11px 20px;
-      font-size: 0.86rem;
-    }
-
-    .home-hero-cta-icon {
-      width: 44px;
-      height: 44px;
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero-roles,
+    .home-hero-blurb,
+    .home-hero-name-inner,
+    .home-hero-portrait-inner {
+      opacity: 1;
     }
   }
 
@@ -987,6 +921,16 @@
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <p class="preloader-name" id="preloaderName">Mohamed Bouzayan</p>
+  <p class="preloader-count" id="preloaderCount">0</p>
+</div>
+<script>
+  if (sessionStorage.getItem('skipIntro') === '1') {
+    document.documentElement.classList.add('is-preloaded');
+  }
+</script>
+
 <header class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="index.html" class="nav-name">Mohamed <span>Bouzayan</span></a>
@@ -1044,35 +988,26 @@
 </div>
 
 <section class="home-hero" id="homeHero" aria-label="Accueil">
-  <div class="home-hero-bg" aria-hidden="true"></div>
+  <div class="home-hero-stage">
+    <div class="home-hero-top">
+      <ul class="home-hero-roles">
+        <li>Designer</li>
+        <li>Developer</li>
+        <li>Creative</li>
+        <li>Digital</li>
+      </ul>
+      <p class="home-hero-blurb">I design and build digital products that shouldn't be ordinary — then make them feel inevitable. Brand, interface, and code, with a clear point of view.</p>
+    </div>
 
-  <div class="home-hero-name-wrap">
-    <h1 class="home-hero-name" id="homeHeroName">Mohamed Bouzayan</h1>
-  </div>
+    <h1 class="home-hero-name" id="homeHeroTitle">
+      <span class="home-hero-name-inner">
+        <span>Mohamed</span>
+        <span>Bouzayan</span>
+      </span>
+    </h1>
 
-  <div class="home-hero-portrait-wrap">
-    <div class="home-hero-portrait-glow" aria-hidden="true"></div>
-    <img
-      class="home-hero-portrait"
-      src="images/Home-Page/image.png"
-      alt=""
-      width="620"
-      height="620"
-      decoding="async"
-    >
-  </div>
-
-  <div class="home-hero-content">
-    <p class="home-hero-tagline">Web Developer<br>Based in<br>Beni Mellal</p>
-
-    <div class="home-hero-right">
-      <p class="home-hero-desc">I'm dedicated to crafting websites that bring your ideas to life, combining design and development.</p>
-      <a href="contact.html" class="home-hero-cta">
-        <span class="home-hero-cta-pill">Contact Me</span>
-        <span class="home-hero-cta-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-        </span>
-      </a>
+    <div class="home-hero-portrait">
+      <img class="home-hero-portrait-inner" src="image/Home-Page/hero-me-cutout.png" alt="Portrait de Mohamed Bouzayan" width="1024" height="1536">
     </div>
   </div>
 </section>
@@ -1081,19 +1016,19 @@
   <div class="home-stats-track" id="homeStatsTrack">
     <div class="home-stats-group" id="homeStatsGroup">
       <div class="home-stats-item">
-        <span class="home-stats-icon" aria-hidden="true"><img src="images/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
+        <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
         <p class="home-stats-text"><span class="home-stats-num">86</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Client Retention Rate</span></p>
       </div>
       <div class="home-stats-item">
-        <span class="home-stats-icon" aria-hidden="true"><img src="images/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
+        <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
         <p class="home-stats-text"><span class="home-stats-num">86</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Satisfied Clients</span></p>
       </div>
       <div class="home-stats-item">
-        <span class="home-stats-icon" aria-hidden="true"><img src="images/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
+        <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
         <p class="home-stats-text"><span class="home-stats-num">86</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Satisfied Clients</span></p>
       </div>
       <div class="home-stats-item">
-        <span class="home-stats-icon" aria-hidden="true"><img src="images/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
+        <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
         <p class="home-stats-text"><span class="home-stats-num">24</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Projects Finished</span></p>
       </div>
     </div>
@@ -1104,7 +1039,7 @@
   <div class="home-about-shape-wrap" aria-hidden="true">
     <img
       class="home-about-shape"
-      src="images/Contact-Page/about-shape.png"
+      src="image/Contact-Page/about-shape.png"
       alt=""
       width="140"
       height="140"
@@ -1147,7 +1082,7 @@
   <div class="home-skills-decor" aria-hidden="true">
     <div class="home-skills-decor-inner">
       <img
-        src="images/Contact-Page/about-shape-2.png"
+        src="image/Contact-Page/about-shape-2.png"
         alt=""
         width="140"
         height="140"
@@ -1157,11 +1092,11 @@
   </div>
 
   <div class="home-skills-cursor" id="homeSkillsCursor" aria-hidden="true">
-    <img src="images/Header-services/1.webp" alt="" data-index="0" decoding="async">
-    <img src="images/Header-services/5.webp" alt="" data-index="1" decoding="async">
-    <img src="images/Header-services/9.webp" alt="" data-index="2" decoding="async">
-    <img src="images/Header-services/12.webp" alt="" data-index="3" decoding="async">
-    <img src="images/Header-services/15.webp" alt="" data-index="4" decoding="async">
+    <img src="image/Header-services/1.webp" alt="" data-index="0" decoding="async">
+    <img src="image/Header-services/5.webp" alt="" data-index="1" decoding="async">
+    <img src="image/Header-services/9.webp" alt="" data-index="2" decoding="async">
+    <img src="image/Header-services/12.webp" alt="" data-index="3" decoding="async">
+    <img src="image/Header-services/15.webp" alt="" data-index="4" decoding="async">
   </div>
 
   <div class="home-skills-inner">
@@ -1193,6 +1128,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="preloader.js"></script>
 <script>
   (function initStatsMarquee() {
     const track = document.getElementById('homeStatsTrack');
@@ -1205,32 +1141,41 @@
     track.appendChild(clone);
   })();
 
-  function fitHeroName() {
-    const name = document.getElementById('homeHeroName');
-    const wrap = name?.closest('.home-hero-name-wrap');
-    if (!name || !wrap || window.innerWidth <= 900) {
-      if (name) name.style.fontSize = '';
-      return;
-    }
+  function fitHeroTitle() {
+    const title = document.getElementById('homeHeroTitle');
+    const stage = title?.closest('.home-hero-stage');
+    if (!title || !stage) return;
 
-    name.style.fontSize = '';
-    let size = parseFloat(window.getComputedStyle(name).fontSize);
-    const minSize = 28;
+    title.style.fontSize = '';
+    let size = parseFloat(window.getComputedStyle(title).fontSize);
+    const minSize = 36;
+    const maxWidth = stage.clientWidth;
 
-    while (name.scrollWidth > wrap.clientWidth && size > minSize) {
+    while ([...title.querySelectorAll('.home-hero-name-inner > span')].some((line) => line.scrollWidth > maxWidth) && size > minSize) {
       size -= 1;
-      name.style.fontSize = `${size}px`;
+      title.style.fontSize = `${size}px`;
     }
   }
 
+  function showHero() {
+    document.querySelectorAll('.home-hero-roles, .home-hero-blurb, .home-hero-name-inner, .home-hero-portrait-inner').forEach((el) => {
+      el.style.opacity = '1';
+    });
+  }
+
   function runHeroIntro() {
-    if (typeof gsap === 'undefined') return;
+    fitHeroTitle();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(fitHeroTitle);
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    fitHeroName();
+    if (reduced || typeof gsap === 'undefined') {
+      showHero();
+      return;
+    }
 
-    const heroIntro = gsap.timeline({ defaults: { ease: 'power4.out' } });
-
-    heroIntro
+    gsap.timeline({ defaults: { ease: 'power4.out' } })
       .from('.navbar', {
         yPercent: -100,
         duration: 0.7,
@@ -1239,43 +1184,27 @@
           gsap.set('.navbar', { clearProps: 'transform' });
         },
       })
-      .from('.home-hero-portrait', {
-        opacity: 0,
-        y: 40,
-        scale: 0.97,
-        duration: 1.1,
-        ease: 'power3.out',
-      }, 0.15)
-      .to('.home-hero-tagline', {
-        opacity: 1,
-        y: 0,
-        duration: 0.85,
-      }, 0.35)
-      .to('.home-hero-right', {
-        opacity: 1,
-        y: 0,
-        duration: 0.85,
-      }, 0.48)
-      .to('.home-hero-name', {
-        opacity: 1,
-        y: 0,
-        duration: 1.05,
-        ease: 'power3.out',
-      }, 0.55);
+      .to('.home-hero-roles', { opacity: 1, duration: 0.7 }, 0.1)
+      .to('.home-hero-blurb', { opacity: 1, duration: 0.7 }, 0.16)
+      .fromTo('.home-hero-name-inner', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9 }, 0.18)
+      .fromTo('.home-hero-portrait-inner', { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1 }, 0.28);
   }
 
-  function initHero() {
-    fitHeroName();
+  function startHeroAfterPreloader() {
+    if (typeof whenPreloaderDone === 'function') {
+      whenPreloaderDone(runHeroIntro);
+      return;
+    }
     runHeroIntro();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHero);
+    document.addEventListener('DOMContentLoaded', startHeroAfterPreloader);
   } else {
-    initHero();
+    startHeroAfterPreloader();
   }
 
-  window.addEventListener('resize', fitHeroName);
+  window.addEventListener('resize', fitHeroTitle);
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -1402,10 +1331,11 @@
   function updateNavbarTheme() {
     if (!navbarEl) return;
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 84;
-    const aboutRect = aboutSection?.getBoundingClientRect();
-    const skillsRect = skillsSection?.getBoundingClientRect();
-    const inLight = (aboutRect && isInLightSection(aboutRect, navH))
-      || (skillsRect && isInLightSection(skillsRect, navH));
+    const statsSection = document.querySelector('.home-stats-band');
+    const lightRects = [statsSection, aboutSection, skillsSection]
+      .map((el) => el?.getBoundingClientRect())
+      .filter(Boolean);
+    const inLight = lightRects.some((rect) => isInLightSection(rect, navH));
     navbarEl.classList.toggle('is-light', Boolean(inLight));
   }
 
@@ -1417,13 +1347,13 @@
   });
 
   window.setTimeout(() => {
-    document.querySelectorAll('.home-hero-portrait, .home-hero-tagline, .home-hero-right, .home-hero-name').forEach((el) => {
+    fitHeroTitle();
+    document.querySelectorAll('.home-hero-roles, .home-hero-blurb, .home-hero-name-inner, .home-hero-portrait-inner').forEach((el) => {
       if (window.getComputedStyle(el).opacity === '0') {
         el.style.opacity = '1';
-        el.style.transform = 'none';
       }
     });
-  }, 1800);
+  }, 5000);
 </script>
 <script src="navbar-scroll.js"></script>
 <script src="cursor.js"></script>
@@ -1515,8 +1445,12 @@
       }
       if (!href.startsWith('#')) {
         e.preventDefault();
+        const delay = window.matchMedia('(max-width: 900px)').matches ? 560 : 900;
         closeMenu();
-        window.location.assign(href);
+        window.setTimeout(() => {
+          sessionStorage.setItem('skipIntro', '1');
+          window.location.assign(href);
+        }, delay);
         return;
       }
       closeMenu();

@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cursor.css">
+<link rel="stylesheet" href="preloader.css">
+<link rel="stylesheet" href="menu-mobile.css">
 <style>
   :root {
     --bg: #ffffff;
@@ -145,16 +147,6 @@
   .menu-social { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease); color: #fff; }
   .menu-social svg { width: 15px; height: 15px; fill: currentColor; }
   .menu-social:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-
-  @media (max-width: 900px) {
-    .menu-panels { flex-direction: column; }
-    .menu-panel-inner { padding: 0 24px 28px; }
-    .menu-panel-head { height: 72px; }
-    .menu-panel-left, .menu-panel-right { flex: none; width: 100%; }
-    .menu-panel-left { height: 58%; }
-    .menu-panel-right { height: 42%; }
-    .nav-inner { padding: 0 20px; }
-  }
 
   /* ============ SERVICES HERO ============ */
   .services-hero {
@@ -343,6 +335,16 @@
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <p class="preloader-name" id="preloaderName">Mohamed Bouzayan</p>
+  <p class="preloader-count" id="preloaderCount">0</p>
+</div>
+<script>
+  if (sessionStorage.getItem('skipIntro') === '1') {
+    document.documentElement.classList.add('is-preloaded');
+  }
+</script>
+
 <header class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="index.html" class="nav-name">Mohamed <span>Bouzayan</span></a>
@@ -354,11 +356,12 @@
 </header>
 
 <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-  <div class="menu-panels">
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+  <div class="menu-panels" id="menuPanels">
     <div class="menu-panel menu-panel-left" id="panelLeft">
       <div class="menu-panel-inner">
         <div class="menu-panel-head">
-          <a href="#" class="menu-head-name">Mohamed <span>Bouzayan</span></a>
+          <a href="index.html" class="menu-head-name">Mohamed <span>Bouzayan</span></a>
         </div>
         <nav class="menu-nav" aria-label="Navigation principale">
           <a href="index.html" class="menu-link"><span class="menu-link-index">01</span><span class="menu-link-label">Accueil</span><span class="menu-link-plus">+</span></a>
@@ -422,7 +425,9 @@
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="preloader.js"></script>
 <script>
+  whenPreloaderDone(function startServicesPage() {
   (function initServicesTitle() {
     const title = document.querySelector('.services-hero-title');
     if (!title) return;
@@ -499,109 +504,11 @@
       gsap.set('.navbar', { clearProps: 'transform' });
     },
   });
+  });
 </script>
 <script src="services-hero.js"></script>
 <script src="navbar-scroll.js"></script>
 <script src="cursor.js"></script>
-<script>
-  const navbar = document.getElementById('navbar');
-  const navToggle = document.getElementById('navToggle');
-  const menuClose = document.getElementById('menuClose');
-  const overlay = document.getElementById('menuOverlay');
-  const panelLeft = document.getElementById('panelLeft');
-  const panelRight = document.getElementById('panelRight');
-  let menuOpen = false;
-  let scrollLockY = 0;
-
-  gsap.set(panelLeft, { y: '-101%' });
-  gsap.set(panelRight, { y: '101%' });
-
-  function lockScroll() {
-    scrollLockY = window.scrollY;
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollLockY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-    document.body.style.overflow = 'hidden';
-  }
-
-  function unlockScroll() {
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    document.body.style.overflow = '';
-    window.scrollTo(0, scrollLockY);
-  }
-
-  const openTl = gsap.timeline({
-    paused: true,
-    defaults: { ease: 'power4.inOut' },
-    onReverseComplete() {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      navbar.classList.remove('is-hidden');
-      document.body.classList.remove('menu-open');
-      navToggle.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      unlockScroll();
-    },
-  });
-
-  openTl
-    .set(overlay, { visibility: 'visible' })
-    .to(panelLeft, { y: '0%', duration: 0.85 }, 0)
-    .to(panelRight, { y: '0%', duration: 0.85 }, 0)
-    .to('.menu-panel-head', { opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.38)
-    .to('.menu-link', { opacity: 1, y: 0, stagger: 0.07, duration: 0.55, ease: 'power3.out' }, 0.45)
-    .to('.menu-contact-title', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.5)
-    .to('.menu-contact-block', { opacity: 1, y: 0, stagger: 0.08, duration: 0.45, ease: 'power3.out' }, 0.58);
-
-  function openMenu() {
-    if (menuOpen) return;
-    menuOpen = true;
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    navToggle.classList.add('is-open');
-    navToggle.setAttribute('aria-expanded', 'true');
-    navbar.classList.add('is-hidden');
-    document.body.classList.add('menu-open');
-    lockScroll();
-    openTl.play(0);
-  }
-
-  function closeMenu() {
-    if (!menuOpen) return;
-    menuOpen = false;
-    openTl.reverse();
-  }
-
-  navToggle.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
-  menuClose.addEventListener('click', closeMenu);
-
-  document.querySelectorAll('.menu-link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (!href || href === '#') {
-        e.preventDefault();
-        closeMenu();
-        return;
-      }
-      if (!href.startsWith('#')) {
-        e.preventDefault();
-        closeMenu();
-        window.location.assign(href);
-        return;
-      }
-      closeMenu();
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menuOpen) closeMenu();
-  });
-</script>
+<script src="menu.js"></script>
 </body>
 </html>

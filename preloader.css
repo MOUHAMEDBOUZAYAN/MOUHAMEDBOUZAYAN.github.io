@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700&family=Inter:wght@400;500;600&display=swap");
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #141311;
+  color: #f4f1ea;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 48px);
+  pointer-events: auto;
+}
+
+html.is-preloaded .preloader { display: none; }
+
+.preloader-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.preloader-count {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}

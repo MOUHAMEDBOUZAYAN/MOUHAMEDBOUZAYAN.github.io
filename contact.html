@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cursor.css">
+<link rel="stylesheet" href="preloader.css">
+<link rel="stylesheet" href="menu-mobile.css">
 <style>
   :root {
     --bg: #050505;
@@ -44,7 +46,7 @@
   .nav-name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem,2vw,1.35rem); letter-spacing: -0.03em; color: var(--text); transition: color 0.25s var(--ease); }
   .nav-name:hover { color: var(--accent); }
   .nav-name span { color: var(--accent); }
-  .nav-toggle { display: inline-flex; align-items: center; gap: 12px; padding: 0; z-index: 200; position: relative; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 12px; padding: 0; z-index: 400; position: relative; }
   .nav-toggle-label { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text); }
   .nav-toggle-icon { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 28px; }
   .nav-toggle-icon span { display: block; width: 100%; height: 2px; background: var(--text); transition: transform 0.4s var(--ease), background 0.3s var(--ease); }
@@ -141,22 +143,6 @@
   .menu-social { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease); }
   .menu-social svg { width: 15px; height: 15px; fill: currentColor; }
   .menu-social:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-
-  @media (max-width: 900px) {
-    .menu-panels { flex-direction: column; }
-    .menu-panel-inner { padding: 0 24px 28px; }
-    .menu-panel-head { height: 72px; }
-    .menu-panel-left, .menu-panel-right { flex: none; width: 100%; }
-    .menu-panel-left { height: 58%; }
-    .menu-panel-right { height: 42%; }
-    .menu-nav { margin: 12px 0 8px; gap: 0; overflow-y: auto; }
-    .menu-link { padding: 4px 0; }
-    .menu-link-label { font-size: clamp(1.15rem, 5.5vw, 1.5rem); }
-    .menu-contact { margin-top: 8px; margin-bottom: 0; }
-    .menu-contact-title { margin-bottom: 14px; font-size: 1.15rem; }
-    .menu-contact-block { margin-bottom: 10px; }
-    .nav-inner { padding: 0 20px; }
-  }
 
   /* ============ CONTACT HERO ============ */
   .contact-hero {
@@ -517,12 +503,22 @@
 
   @media (max-width: 900px) {
     .contact-form-section { padding: 40px 24px 100px; }
+    .form-title { font-size: clamp(1.55rem, 5vw, 2.1rem); }
+    .form-row { gap: 16px; }
   }
 
   @media (max-width: 640px) {
-    .contact-form-section { padding: 32px 18px 88px; }
+    .contact-form-section { padding: 28px 16px 72px; }
     .form-row { grid-template-columns: 1fr; gap: 0; }
-    .form-row .form-field { margin-bottom: 20px; }
+    .form-row .form-field { margin-bottom: 16px; }
+    .form-header { margin-bottom: 28px; }
+    .form-field { margin-bottom: 16px; gap: 8px; }
+    .form-label { font-size: 0.9rem; }
+    .smooth-input { padding: 16px 16px; border-radius: 14px; }
+    .smooth-input input,
+    .smooth-input textarea { font-size: 1rem; }
+    .smooth-input textarea { min-height: 120px; }
+    .form-submit { padding: 16px 22px; font-size: 0.88rem; }
   }
 
   /* ============ CONTACT FOOTER (hero finale) ============ */
@@ -726,12 +722,16 @@
     .contact-footer-socials { justify-self: center; flex-wrap: wrap; justify-content: center; gap: 16px 24px; }
     .contact-footer-title { gap: 10px 16px; }
     .contact-footer-char { font-size: clamp(3.2rem, 22vw, 5.5rem); }
+    .contact-footer-tagline { font-size: clamp(0.95rem, 3.2vw, 1.15rem); }
   }
 
   @media (max-width: 520px) {
+    .contact-footer { padding: 20px 16px 24px; min-height: auto; }
     .contact-footer-word { gap: 1px; }
+    .contact-footer-char { font-size: clamp(2.6rem, 18vw, 4rem); }
     .contact-footer-char:hover,
     .contact-footer-char.is-stretch { transform: scaleY(1.22); }
+    .contact-footer-copy { font-size: 0.72rem; }
   }
 
   /* Decorative shapes */
@@ -799,6 +799,17 @@
 
   @media (max-width: 900px) {
     .contact-hero { padding: 72px 24px 80px; }
+    .contact-heading { left: 0; margin: 0 0 24px; width: 100%; }
+    .contact-title {
+      font-size: clamp(2.1rem, 10vw, 3.4rem);
+      width: 100%;
+    }
+    .contact-title-row { flex-wrap: wrap; }
+    .contact-pill-img {
+      width: clamp(56px, 14vw, 72px);
+      height: clamp(36px, 9vw, 48px);
+    }
+    .contact-lead { font-size: clamp(0.95rem, 2.8vw, 1.1rem); }
     .shape-smiley { right: -8%; top: 14%; width: 120px; }
     .shape-cubes { width: 100px; bottom: 4%; left: 0; }
     .shape-squiggle { width: 68px; top: -4%; left: calc(100% - 4px); }
@@ -806,17 +817,31 @@
   }
 
   @media (max-width: 640px) {
-    .contact-hero { padding: 56px 18px 72px; }
-    .contact-label { margin-bottom: 28px; }
-    .contact-lead { margin-bottom: 40px; }
-    .interest-chip { padding: 10px 16px; font-size: 0.85rem; }
-    .shape-smiley { width: 90px; opacity: 0.55; }
-    .shape-cubes { width: 80px; }
-    .shape-squiggle { width: 52px; left: calc(100% - 20px); top: 0; }
+    .contact-hero { padding: 64px 16px 56px; }
+    .contact-label { margin-bottom: 22px; }
+    .contact-label-line { width: 48px; }
+    .contact-lead { margin-bottom: 32px; max-width: 100%; }
+    .contact-lead span { display: inline; }
+    .contact-interests-title { font-size: 1.05rem; margin-bottom: 14px; }
+    .interest-chips { gap: 8px; }
+    .interest-chip { padding: 10px 14px; font-size: 0.82rem; }
+    .shape-smiley { width: 72px; opacity: 0.45; top: 10%; right: -12%; }
+    .shape-cubes { width: 64px; opacity: 0.7; }
+    .shape-squiggle { display: none; }
   }
 </style>
 </head>
 <body>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <p class="preloader-name" id="preloaderName">Mohamed Bouzayan</p>
+  <p class="preloader-count" id="preloaderCount">0</p>
+</div>
+<script>
+  if (sessionStorage.getItem('skipIntro') === '1') {
+    document.documentElement.classList.add('is-preloaded');
+  }
+</script>
 
 <header class="navbar" id="navbar">
   <div class="nav-inner">
@@ -829,11 +854,12 @@
 </header>
 
 <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-  <div class="menu-panels">
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+  <div class="menu-panels" id="menuPanels">
   <div class="menu-panel menu-panel-left" id="panelLeft">
     <div class="menu-panel-inner">
       <div class="menu-panel-head">
-        <a href="#" class="menu-head-name">Mohamed <span>Bouzayan</span></a>
+        <a href="index.html" class="menu-head-name">Mohamed <span>Bouzayan</span></a>
       </div>
       <nav class="menu-nav" aria-label="Navigation principale">
         <a href="index.html" class="menu-link"><span class="menu-link-index">01</span><span class="menu-link-label">Accueil</span><span class="menu-link-plus">+</span></a>
@@ -874,10 +900,10 @@
 <section class="contact-hero" id="contact">
   <!-- Decor -->
   <div class="contact-shape shape-cubes">
-    <img src="images/Contact-Page/about-shape-2.png" alt="" width="150" height="150">
+    <img src="image/Contact-Page/about-shape-2.png" alt="" width="150" height="150">
   </div>
   <div class="contact-shape shape-smiley">
-    <img src="images/Contact-Page/about-shape.png" alt="" width="180" height="180">
+    <img src="image/Contact-Page/about-shape.png" alt="" width="180" height="180">
   </div>
   <span class="contact-shape shape-dot" aria-hidden="true"></span>
 
@@ -893,7 +919,7 @@
         <span class="contact-title-line"><span>Let's discuss</span></span>
         <span class="contact-title-row">
           <span class="contact-pill-img">
-            <img src="images/Contact-Page/image.png" alt="">
+            <img src="image/Contact-Page/image.png" alt="">
           </span>
           <span class="contact-title-line"><span>your project<span class="contact-title-bang">!</span></span></span>
         </span>
@@ -1023,7 +1049,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="preloader.js"></script>
 <script>
+  whenPreloaderDone(function startContactPage() {
   gsap.registerPlugin(ScrollTrigger);
 
   const tl = gsap.timeline({
@@ -1220,101 +1248,9 @@
     }, 0.15)
     .to('.contact-footer-socials', { opacity: 1, y: 0, duration: 0.6 }, 0.55)
     .to('.contact-footer-copy', { opacity: 1, y: 0, duration: 0.55 }, 0.6);
-</script>
-<script>
-  // Navbar scroll + menu
-  const navbar = document.getElementById('navbar');
-
-  // Menu
-  const navToggle = document.getElementById('navToggle');
-  const menuClose = document.getElementById('menuClose');
-  const overlay = document.getElementById('menuOverlay');
-  const panelLeft = document.getElementById('panelLeft');
-  const panelRight = document.getElementById('panelRight');
-  let menuOpen = false;
-  let scrollLockY = 0;
-
-  gsap.set(panelLeft, { y: '-101%' });
-  gsap.set(panelRight, { y: '101%' });
-
-  function lockScroll() {
-    scrollLockY = window.scrollY;
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollLockY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-    document.body.style.overflow = 'hidden';
-  }
-
-  function unlockScroll() {
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    document.body.style.overflow = '';
-    window.scrollTo(0, scrollLockY);
-  }
-
-  const openTl = gsap.timeline({ paused: true, defaults: { ease: 'power4.inOut' },
-    onReverseComplete() {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden','true');
-      navbar.classList.remove('is-hidden');
-      document.body.classList.remove('menu-open');
-      navToggle.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded','false');
-      unlockScroll();
-    }
   });
-  openTl
-    .set(overlay, { visibility: 'visible' })
-    .to(panelLeft, { y: '0%', duration: 0.85 }, 0)
-    .to(panelRight, { y: '0%', duration: 0.85 }, 0)
-    .to('.menu-panel-head', { opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.38)
-    .to('.menu-link', { opacity: 1, y: 0, stagger: 0.07, duration: 0.55, ease: 'power3.out' }, 0.45)
-    .to('.menu-contact-title', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.5)
-    .to('.menu-contact-block', { opacity: 1, y: 0, stagger: 0.08, duration: 0.45, ease: 'power3.out' }, 0.58);
-
-  function openMenu() {
-    if (menuOpen) return;
-    menuOpen = true;
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden','false');
-    navToggle.classList.add('is-open');
-    navToggle.setAttribute('aria-expanded','true');
-    navbar.classList.add('is-hidden');
-    document.body.classList.add('menu-open');
-    lockScroll();
-    openTl.play(0);
-  }
-  function closeMenu() {
-    if (!menuOpen) return;
-    menuOpen = false;
-    openTl.reverse();
-  }
-  navToggle.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
-  menuClose.addEventListener('click', closeMenu);
-  document.querySelectorAll('.menu-link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (!href || href === '#') {
-        e.preventDefault();
-        closeMenu();
-        return;
-      }
-      if (!href.startsWith('#')) {
-        e.preventDefault();
-        closeMenu();
-        window.location.assign(href);
-        return;
-      }
-      closeMenu();
-    });
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
 </script>
+<script src="menu.js"></script>
 <script src="navbar-scroll.js"></script>
 <script src="cursor.js"></script>
 </body>
