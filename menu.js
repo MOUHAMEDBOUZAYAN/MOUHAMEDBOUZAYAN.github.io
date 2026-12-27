@@ -101,31 +101,16 @@
     document.body.classList.add('menu-open');
     lockScroll();
 
-    if (isMobileMenu()) {
-      clearMobileInlineTransforms();
-    } else {
-      navbar.classList.add('is-hidden');
-      prepareDesktopTimeline();
-      openTl.play(0);
-    }
+    navbar.classList.add('is-hidden');
+    prepareDesktopTimeline();
+    openTl.play(0);
   }
 
   function closeMenu() {
     if (!menuOpen) return;
     menuOpen = false;
 
-    if (isMobileMenu()) {
-      overlay.classList.remove('is-open');
-      navToggle.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
-      unlockScroll();
-      overlay.setAttribute('aria-hidden', 'true');
-      if (menuBackdrop) menuBackdrop.setAttribute('aria-hidden', 'true');
-      window.setTimeout(() => {
-        if (!menuOpen) overlay.style.visibility = '';
-      }, 560);
-    } else if (openTl) {
+    if (openTl) {
       openTl.reverse();
     } else {
       finishClose();
@@ -176,8 +161,8 @@
       finishClose();
       clearMobileInlineTransforms();
     }
-    if (!nowMobile) prepareDesktopTimeline();
+    prepareDesktopTimeline();
   });
 
-  if (!isMobileMenu()) prepareDesktopTimeline();
+  prepareDesktopTimeline();
 })();

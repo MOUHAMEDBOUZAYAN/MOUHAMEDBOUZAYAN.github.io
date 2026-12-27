@@ -291,8 +291,8 @@
     .menu-panel-inner { padding: 0 24px 28px; }
     .menu-panel-head { height: 72px; }
     .menu-panel-left, .menu-panel-right { flex: none; width: 100%; }
-    .menu-panel-left { height: 58%; }
-    .menu-panel-right { height: 42%; }
+    .menu-panel-left { height: auto; }
+    .menu-panel-right { flex: 1 1 auto; height: auto; }
     .nav-inner { padding: 0 20px; }
     .nav-email { display: none; }
 
@@ -918,6 +918,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="menu-mobile.css?v=social1">
 </head>
 <body>
 
@@ -945,7 +946,7 @@
 </header>
 
 <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-  <div class="menu-panels">
+  <div class="menu-panels" id="menuPanels">
     <div class="menu-panel menu-panel-left" id="panelLeft">
       <div class="menu-panel-inner">
         <div class="menu-panel-head">
@@ -1357,109 +1358,6 @@
 </script>
 <script src="navbar-scroll.js"></script>
 <script src="cursor.js"></script>
-<script>
-  const navbar = document.getElementById('navbar');
-  const navToggle = document.getElementById('navToggle');
-  const menuClose = document.getElementById('menuClose');
-  const overlay = document.getElementById('menuOverlay');
-  const panelLeft = document.getElementById('panelLeft');
-  const panelRight = document.getElementById('panelRight');
-  let menuOpen = false;
-  let scrollLockY = 0;
-
-  gsap.set(panelLeft, { y: '-101%' });
-  gsap.set(panelRight, { y: '101%' });
-
-  function lockScroll() {
-    scrollLockY = window.scrollY;
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollLockY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-    document.body.style.overflow = 'hidden';
-  }
-
-  function unlockScroll() {
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    document.body.style.overflow = '';
-    window.scrollTo(0, scrollLockY);
-  }
-
-  const openTl = gsap.timeline({
-    paused: true,
-    defaults: { ease: 'power4.inOut' },
-    onReverseComplete() {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      navbar.classList.remove('is-hidden');
-      document.body.classList.remove('menu-open');
-      navToggle.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      unlockScroll();
-    },
-  });
-
-  openTl
-    .set(overlay, { visibility: 'visible' })
-    .to(panelLeft, { y: '0%', duration: 0.85 }, 0)
-    .to(panelRight, { y: '0%', duration: 0.85 }, 0)
-    .to('.menu-panel-head', { opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.38)
-    .to('.menu-link', { opacity: 1, y: 0, stagger: 0.07, duration: 0.55, ease: 'power3.out' }, 0.45)
-    .to('.menu-contact-title', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.5)
-    .to('.menu-contact-block', { opacity: 1, y: 0, stagger: 0.08, duration: 0.45, ease: 'power3.out' }, 0.58);
-
-  function openMenu() {
-    if (menuOpen) return;
-    menuOpen = true;
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    navToggle.classList.add('is-open');
-    navToggle.setAttribute('aria-expanded', 'true');
-    navbar.classList.add('is-hidden');
-    document.body.classList.add('menu-open');
-    lockScroll();
-    openTl.play(0);
-  }
-
-  function closeMenu() {
-    if (!menuOpen) return;
-    menuOpen = false;
-    openTl.reverse();
-  }
-
-  navToggle.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
-  menuClose.addEventListener('click', closeMenu);
-
-  document.querySelectorAll('.menu-link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (!href || href === '#') {
-        e.preventDefault();
-        closeMenu();
-        return;
-      }
-      if (!href.startsWith('#')) {
-        e.preventDefault();
-        const delay = window.matchMedia('(max-width: 900px)').matches ? 560 : 900;
-        closeMenu();
-        window.setTimeout(() => {
-          sessionStorage.setItem('skipIntro', '1');
-          window.location.assign(href);
-        }, delay);
-        return;
-      }
-      closeMenu();
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menuOpen) closeMenu();
-  });
-</script>
+<script src="menu.js"></script>
 </body>
 </html>
