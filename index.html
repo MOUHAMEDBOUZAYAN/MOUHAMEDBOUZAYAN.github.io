@@ -918,6 +918,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="voices.css?v=4">
 <link rel="stylesheet" href="menu-mobile.css?v=scroll1">
 </head>
 <body>
@@ -1127,6 +1128,103 @@
   </div>
 </section>
 
+<section class="home-voices" id="voices" aria-label="Stories from real workflows">
+  <div class="home-voices-card">
+    <span class="home-voices-halo home-voices-halo-blue" aria-hidden="true"></span>
+    <span class="home-voices-halo home-voices-halo-peach" aria-hidden="true"></span>
+
+    <div class="home-voices-head">
+      <p class="home-voices-eyebrow"><span class="home-voices-pulse" aria-hidden="true"></span>Stories from real workflows</p>
+      <p class="home-voices-note">
+        <span class="home-voices-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+        A quieter way to plan, build and move forward.
+      </p>
+      <h2 class="home-voices-title">
+        <span>Trusted by people</span>
+        <span>who value better work.</span>
+      </h2>
+      <p class="home-voices-intro">Discover how thoughtful teams are simplifying projects, improving collaboration, and creating more room for meaningful work.</p>
+    </div>
+
+    <div class="home-voices-stage">
+      <button type="button" class="home-voices-prev" data-voices-step="-1" aria-label="Previous story">
+        <span class="home-voices-person">
+          <img id="voicesPrevPhoto" src="image/testimonials/story-1.jpg" alt="">
+          <span>
+            <span class="home-voices-name" id="voicesPrevName"></span>
+            <span class="home-voices-role" id="voicesPrevRole"></span>
+          </span>
+        </span>
+        <span class="home-voices-prev-rating">
+          <span class="home-voices-rating-label">Rating</span>
+          <span class="home-voices-score">
+            <b id="voicesPrevRating"></b>
+            <span class="home-voices-stars" id="voicesPrevStars" aria-hidden="true"></span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="home-voices-arrow home-voices-arrow-prev" data-voices-step="-1" aria-label="Previous story">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <figure class="home-voices-photo">
+        <img class="home-voices-shift" id="voicesPhoto" src="image/testimonials/story-2.jpg" alt="">
+        <figcaption class="home-voices-badge" id="voicesBadge">02</figcaption>
+      </figure>
+
+      <div class="home-voices-quote">
+        <div class="home-voices-quote-shift home-voices-shift">
+          <div>
+            <svg class="home-voices-mark" viewBox="0 0 24 20" aria-hidden="true"><path d="M0 20V11C0 5 3.4 1.3 9.6 0l.8 3.2C7.2 4.2 5.6 6.2 5.4 9.4H10V20zm14 0V11c0-6 3.4-9.7 9.6-11l.4 3.2c-2.9 1-4.4 3-4.6 6.2H24V20z"/></svg>
+            <blockquote id="voicesQuote"></blockquote>
+          </div>
+          <div class="home-voices-meta">
+            <span>
+              <span class="home-voices-name" id="voicesName"></span>
+              <span class="home-voices-role" id="voicesRole"></span>
+            </span>
+            <span class="home-voices-meta-rating">
+              <span class="home-voices-rating-label">Rating</span>
+              <span class="home-voices-score">
+                <b id="voicesRating"></b>
+                <span class="home-voices-stars" id="voicesStars" aria-hidden="true"></span>
+              </span>
+            </span>
+          </div>
+        </div>
+        <button type="button" class="home-voices-arrow home-voices-arrow-next" data-voices-step="1" aria-label="Next story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="home-voices-next" data-voices-step="1" aria-label="Next story">
+        <img id="voicesNextPhoto" src="image/testimonials/story-3.jpg" alt="">
+        <span class="home-voices-next-copy">
+          <span>
+            <span class="home-voices-name" id="voicesNextName"></span>
+            <span class="home-voices-role" id="voicesNextRole"></span>
+          </span>
+          <span class="home-voices-next-meta">
+            <em>Next story</em>
+            <b id="voicesNextRating"></b>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="home-voices-mobile-nav">
+      <button type="button" class="home-voices-arrow" data-voices-step="-1" aria-label="Previous story">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="home-voices-arrow" data-voices-step="1" aria-label="Next story">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="home-voices-dots" id="voicesDots"></div>
+    </div>
+  </div>
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="preloader.js"></script>
@@ -1323,6 +1421,7 @@
 
   const aboutSection = document.getElementById('about');
   const skillsSection = document.getElementById('skills');
+  const voicesSection = document.getElementById('voices');
   const navbarEl = document.getElementById('navbar');
 
   function isInLightSection(rect, navH) {
@@ -1333,7 +1432,7 @@
     if (!navbarEl) return;
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 84;
     const statsSection = document.querySelector('.home-stats-band');
-    const lightRects = [statsSection, aboutSection, skillsSection]
+    const lightRects = [statsSection, aboutSection, skillsSection, voicesSection]
       .map((el) => el?.getBoundingClientRect())
       .filter(Boolean);
     const inLight = lightRects.some((rect) => isInLightSection(rect, navH));
@@ -1359,5 +1458,6 @@
 <script src="navbar-scroll.js"></script>
 <script src="cursor.js"></script>
 <script src="menu.js"></script>
+<script src="voices.js?v=2"></script>
 </body>
 </html>
