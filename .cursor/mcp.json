@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kexsio": {
+      "type": "http",
+      "url": "https://www.kexsio.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer kx_live_qvr27wkR1um2eyE1L24UnhKfWyKsj4t5L0U8cA5tueg"
+      }
+    }
+  }
+}
