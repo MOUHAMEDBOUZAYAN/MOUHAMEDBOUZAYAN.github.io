@@ -24,7 +24,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }
 
   body {
     background: var(--bg);
@@ -320,8 +320,8 @@
 
   /* ============ QUI SUIS-JE ============ */
   .ab-bio { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .ab-bio-photo { position: relative; border-radius: 28px; overflow: hidden; background: #0a0a0a; aspect-ratio: 4 / 5; }
-  .ab-bio-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .ab-bio-photo { position: relative; background: transparent; }
+  .ab-bio-photo img { display: block; width: 100%; height: auto; }
   .ab-bio-badge {
     position: absolute;
     left: 18px;
@@ -488,34 +488,62 @@
   .ab-badge-icon svg { width: 15px; height: 15px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ============ EXPERIENCE ============ */
-  .ab-timeline { position: relative; padding-left: clamp(28px, 4vw, 48px); }
-  .ab-timeline-list { list-style: none; }
-  .ab-timeline::before, .ab-timeline-progress { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--ab-line); }
-  .ab-timeline-progress { background: var(--accent); transform-origin: top; }
-  .ab-job { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 20px clamp(24px, 4vw, 56px); padding: 0 0 clamp(40px, 5vw, 64px); }
-  .ab-job:last-child { padding-bottom: 0; }
-  .ab-job::before {
-    content: '';
-    position: absolute;
-    left: calc(-1 * clamp(28px, 4vw, 48px));
-    top: 6px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 6px #fff;
+  .ab-exp { padding: 0; overflow: visible; background: #070707; }
+  .ab-exp-head { padding: clamp(64px, 8vw, 110px) clamp(20px, 4.2vw, 56px) clamp(28px, 4vw, 52px); }
+  .ab-stack { position: relative; }
+  .ab-panel {
+    position: sticky;
+    top: 0;
     z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    background: #0b0b0b;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -28px 70px rgba(0, 0, 0, 0.45);
   }
-  .ab-job-date { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-  .ab-job-company { margin-top: 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -0.04em; }
+  .ab-panel:nth-child(2) { z-index: 2; background: #101010; }
+  .ab-panel:nth-child(3) { z-index: 3; background: #0b0b0b; }
+  .ab-panel-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(28px, 4.5vh, 52px) clamp(20px, 4.2vw, 56px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-rows: auto 1fr;
+    gap: 18px clamp(28px, 4vw, 64px);
+    align-content: center;
+    transform-origin: 50% 0%;
+  }
+  .ab-panel-kicker {
+    grid-column: 1 / -1;
+    justify-self: end;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .ab-panel-side { align-self: center; }
+  .ab-panel-num {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: clamp(4.2rem, 9vw, 8.2rem);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+  }
+  .ab-job-company { margin-top: 18px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .ab-job-date { margin-top: 14px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
   .ab-job-place { margin-top: 8px; color: var(--ab-muted); font-size: 0.92rem; }
-  .ab-job-card { padding: clamp(20px, 2.6vw, 32px); border-radius: 24px; background: var(--ab-surface); }
-  .ab-job-card h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 1.7vw, 1.45rem); letter-spacing: -0.02em; margin-bottom: 14px; }
-  .ab-job-desc { line-height: 1.65; color: var(--ab-muted); }
-  .ab-job-desc:not(:last-child) { margin-bottom: 16px; }
-  .ab-job-list { list-style: none; display: grid; gap: 8px; margin-bottom: 20px; }
-  .ab-job-list li { position: relative; padding-left: 18px; line-height: 1.6; color: var(--ab-muted); }
-  .ab-job-list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .ab-job-card { align-self: center; }
+  .ab-job-card h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+  .ab-job-desc { line-height: 1.6; color: var(--ab-muted); }
+  .ab-job-desc:not(:last-child) { margin-bottom: 14px; }
+  .ab-job-list { list-style: none; display: grid; gap: 7px; margin-bottom: 18px; }
+  .ab-job-list li { position: relative; padding-left: 18px; line-height: 1.45; color: var(--ab-muted); font-size: 0.94rem; }
+  .ab-job-list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
   /* ============ FORMATION ============ */
   .ab-edu { list-style: none; border-top: 1px solid var(--ab-line); }
@@ -581,7 +609,11 @@
 
   @media (max-width: 900px) {
     .ab-hero { min-height: auto; }
-    .ab-hero-inner, .ab-bio, .ab-job, .ab-cta { grid-template-columns: 1fr; }
+    .ab-hero-inner, .ab-bio, .ab-cta { grid-template-columns: 1fr; }
+    .ab-panel { position: relative; min-height: auto; box-shadow: none; }
+    .ab-panel-inner { grid-template-columns: 1fr; padding-top: 42px; padding-bottom: 48px; }
+    .ab-panel-kicker { justify-self: start; }
+    .ab-panel-num { font-size: clamp(3.2rem, 16vw, 4.6rem); }
     .ab-hero-copy { padding-bottom: 8px; }
     .ab-hero-photo img { max-width: 340px; max-height: 60vh; }
     .ab-bio-photo { max-width: 420px; width: 100%; }
@@ -891,7 +923,7 @@
         <nav class="menu-nav" aria-label="Navigation principale">
           <a href="index.html" class="menu-link"><span class="menu-link-index">01</span><span class="menu-link-label">Accueil</span><span class="menu-link-plus">+</span></a>
           <a href="about.html" class="menu-link"><span class="menu-link-index">02</span><span class="menu-link-label">À propos</span><span class="menu-link-plus">+</span></a>
-          <a href="projets.html" class="menu-link"><span class="menu-link-index">03</span><span class="menu-link-label">Projets</span><span class="menu-link-plus">+</span></a>
+          <a href="projets.html" class="menu-link"><span class="menu-link-index">03</span><span class="menu-link-label">Work</span><span class="menu-link-plus">+</span></a>
           <a href="#" class="menu-link"><span class="menu-link-index">04</span><span class="menu-link-label">Compétences</span><span class="menu-link-plus">+</span></a>
           <a href="services.html" class="menu-link"><span class="menu-link-index">05</span><span class="menu-link-label">Services</span><span class="menu-link-plus">+</span></a>
           <a href="contact.html" class="menu-link"><span class="menu-link-index">06</span><span class="menu-link-label">Contact</span><span class="menu-link-plus">+</span></a>
@@ -963,7 +995,7 @@
       <div class="ab-bio">
         <div class="ab-bio-photo ab-reveal">
           <!-- IMAGE : remplacer src par votre photo -->
-          <img src="image/Home-Page/image.png" alt="Mouhamed Bouzayan" loading="lazy" decoding="async">
+          <img src="image/about-page/me-cutout.png" alt="Mouhamed Bouzayan" width="1024" height="1536" loading="lazy" decoding="async">
           <p class="ab-bio-badge"><b>2 ans</b>d'expérience</p>
         </div>
         <div class="ab-reveal">
@@ -1094,17 +1126,19 @@
   </section>
 
   <!-- ============ 4. EXPERIENCE ============ -->
-  <section class="ab-section ab-light" data-nav-light aria-labelledby="abExpTitle">
-    <div class="ab-inner">
+  <section class="ab-section ab-dark ab-exp" aria-labelledby="abExpTitle">
+    <div class="ab-inner ab-exp-head">
       <p class="ab-label ab-reveal">Expérience<span class="ab-label-line" aria-hidden="true"></span></p>
       <h2 class="ab-title ab-reveal" id="abExpTitle">Mon parcours <em>professionnel.</em></h2>
-      <div class="ab-timeline" id="abTimeline">
-      <span class="ab-timeline-progress" aria-hidden="true"></span>
-      <ol class="ab-timeline-list">
-        <li class="ab-job ab-reveal">
-          <div>
-            <p class="ab-job-date">Janvier 2026 – Aujourd'hui</p>
+    </div>
+    <div class="ab-stack" id="abStack">
+      <article class="ab-panel">
+        <div class="ab-panel-inner">
+          <p class="ab-panel-kicker">(Mon parcours)</p>
+          <div class="ab-panel-side">
+            <span class="ab-panel-num" aria-hidden="true">01</span>
             <p class="ab-job-company">Assurym</p>
+            <p class="ab-job-date">Janvier 2026 – Aujourd'hui</p>
             <p class="ab-job-place">À distance</p>
           </div>
           <div class="ab-job-card">
@@ -1123,33 +1157,54 @@
             </ul>
             <ul class="ab-tags"><li>React</li><li>Next.js</li><li>NestJS</li><li>Node.js</li><li>MongoDB</li><li>PostgreSQL</li><li>Supabase</li><li>Docker</li></ul>
           </div>
-        </li>
-        <li class="ab-job ab-reveal">
-          <div>
-            <p class="ab-job-date">Octobre 2025 – Novembre 2025</p>
+        </div>
+      </article>
+      <article class="ab-panel">
+        <div class="ab-panel-inner">
+          <p class="ab-panel-kicker">(Mon parcours)</p>
+          <div class="ab-panel-side">
+            <span class="ab-panel-num" aria-hidden="true">02</span>
             <p class="ab-job-company">Tython</p>
+            <p class="ab-job-date">Octobre 2025 – Novembre 2025</p>
             <p class="ab-job-place">2 mois · Casablanca-Settat, Maroc · Sur site</p>
           </div>
           <div class="ab-job-card">
             <h3>Développeur Web Full-Stack</h3>
-            <p class="ab-job-desc">Participation au développement et à la maintenance d'applications web modernes avec les stacks MERN et PERN (SQL, interfaces et plus).</p>
+            <ul class="ab-job-list">
+              <li>Participation au développement et à la maintenance d'applications web modernes avec les stacks MERN et PERN.</li>
+              <li>Développement front-end avec React.js et intégration responsive avec Tailwind CSS.</li>
+              <li>Création et sécurisation d'API REST avec Node.js / Express.js.</li>
+              <li>Gestion et modélisation des bases de données avec MongoDB, Mongoose et PostgreSQL.</li>
+              <li>Validation des données avec Yup et Validator.js.</li>
+              <li>Rédaction de documentation technique et collaboration agile via Trello et Jira.</li>
+            </ul>
             <ul class="ab-tags"><li>MERN</li><li>PERN</li><li>SQL</li></ul>
           </div>
-        </li>
-        <li class="ab-job ab-reveal">
-          <div>
-            <p class="ab-job-date">Août 2025 – Octobre 2025</p>
+        </div>
+      </article>
+      <article class="ab-panel">
+        <div class="ab-panel-inner">
+          <p class="ab-panel-kicker">(Mon parcours)</p>
+          <div class="ab-panel-side">
+            <span class="ab-panel-num" aria-hidden="true">03</span>
             <p class="ab-job-company">LIADTECH</p>
+            <p class="ab-job-date">Août 2025 – Octobre 2025</p>
             <p class="ab-job-place">3 mois · Maroc · À distance</p>
           </div>
           <div class="ab-job-card">
             <h3>Développeur Web Full-Stack</h3>
-            <p class="ab-job-desc">Développement et maintenance d'applications web modernes : architecture de données, développement front-end et intégration backend.</p>
+            <p class="ab-job-desc">Participation au développement et à la maintenance d'applications web modernes. Missions principales :</p>
+            <ul class="ab-job-list">
+              <li>Développement front-end avec React.js et intégration responsive avec Tailwind CSS.</li>
+              <li>Création et sécurisation d'API REST avec Node.js / Express.js.</li>
+              <li>Gestion et modélisation de bases de données avec MongoDB / Mongoose et PostgreSQL.</li>
+              <li>Validation et sécurité des données avec Yup et Validator.js.</li>
+              <li>Collaboration en équipe agile via Trello / Jira et rédaction de documentation technique.</li>
+            </ul>
             <ul class="ab-tags"><li>Architecture de données</li><li>Front-end</li><li>Backend</li></ul>
           </div>
-        </li>
-      </ol>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1235,7 +1290,7 @@
         <a href="index.html" class="pill-link">Accueil</a>
         <a href="about.html" class="pill-link">À propos</a>
         <a href="services.html" class="pill-link">Services</a>
-        <a href="projets.html" class="pill-link">Projets</a>
+        <a href="projets.html" class="pill-link">Work</a>
         <a href="#" class="pill-link">Compétences</a>
         <a href="#" class="pill-link">Blog</a>
         <a href="contact.html" class="pill-link">Contact</a>
@@ -1332,10 +1387,27 @@
           .from(slot.querySelectorAll('.ab-badge'), { opacity: 0, y: 14, duration: 0.4, stagger: 0.035, clearProps: 'transform,opacity' }, 0.3);
       });
 
-      gsap.fromTo('.ab-timeline-progress', { scaleY: 0 }, {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: '#abTimeline', start: 'top 75%', end: 'bottom 60%', scrub: true },
+      gsap.matchMedia().add('(min-width: 901px)', () => {
+        const panels = gsap.utils.toArray('.ab-panel');
+        panels.forEach((panel, i) => {
+          if (i === panels.length - 1) return;
+          gsap.fromTo(panel.querySelector('.ab-panel-inner'), {
+            scale: 1,
+            opacity: 1,
+            filter: 'brightness(1)',
+          }, {
+            scale: 0.9,
+            opacity: 0.42,
+            filter: 'brightness(0.55)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: panels[i + 1],
+              start: 'top bottom',
+              end: 'top top',
+              scrub: true,
+            },
+          });
+        });
       });
     }
 

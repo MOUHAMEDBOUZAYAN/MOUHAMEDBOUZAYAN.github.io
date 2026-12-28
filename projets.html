@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projets — Mohamed Bouzayan</title>
+<title>Work — Mohamed Bouzayan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cursor.css">
 <link rel="stylesheet" href="preloader.css">
 <style>
   :root {
-    --bg: #ffffff;
-    --text: #0a0a0a;
-    --text-muted: rgba(10, 10, 10, 0.45);
-    --border: rgba(10, 10, 10, 0.12);
+    --bg: #f4f4f2;
+    --text: #111111;
+    --text-muted: rgba(17, 17, 17, 0.42);
+    --border: rgba(17, 17, 17, 0.12);
     --accent: #FF3B30;
     --font-display: 'Syne', sans-serif;
     --font-body: 'DM Sans', sans-serif;
@@ -23,7 +23,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }
 
   body {
     background: var(--bg);
@@ -123,6 +123,12 @@
   .nav-toggle.is-open .nav-toggle-icon span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
   .nav-toggle.is-open .nav-toggle-icon span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 
+  .navbar .nav-name,
+  .navbar .nav-toggle-label { color: #111; }
+  .navbar .nav-name span { color: var(--accent); }
+  .navbar .nav-toggle-icon span { background: #111; }
+  .navbar .nav-toggle:hover .nav-toggle-icon span { background: var(--accent); }
+
   /* ============ MENU OVERLAY ============ */
   .menu-overlay { position: fixed; inset: 0; z-index: 300; display: flex; pointer-events: none; visibility: hidden; background: transparent; }
   .menu-overlay.is-open { pointer-events: auto; visibility: visible; }
@@ -213,678 +219,525 @@
   .menu-social svg { width: 15px; height: 15px; fill: currentColor; }
   .menu-social:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 
-  /* ============ PROJECTS HERO ============ */
-  .projects-hero {
+  /* ============ WORK ============ */
+  .work { position: relative; background: #f4f4f2; color: #111; }
+  .work-shell { height: auto; }
+  .work-pin {
     position: relative;
-    min-height: 100vh;
-    padding: calc(var(--nav-h) + 56px) 48px 80px;
-    background: var(--bg);
-    overflow: hidden;
-  }
-
-  .projects-hero-inner {
-    position: relative;
-    max-width: 1440px;
-    margin: 0 auto;
-    min-height: calc(100vh - var(--nav-h) - 136px);
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 24px clamp(20px, 4vw, 48px);
+    grid-template-columns: minmax(168px, 210px) minmax(0, 1fr) 124px;
+    gap: clamp(12px, 1.6vw, 28px);
+    align-items: start;
+    padding: 0 clamp(18px, 2.2vw, 36px) 48px;
   }
-
-  .projects-heading {
-    position: relative;
-    min-width: 0;
-    overflow: visible;
-    grid-column: 1;
+  .work-side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    min-height: 0;
+    padding: calc(var(--nav-h) + 8px) 0 22px;
   }
-
-  .projects-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--text);
-  }
-
-  .projects-line {
-    display: block;
-    overflow: visible;
-  }
-
-  .projects-line-mask {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: bottom;
-    padding: 0.04em 0.14em 0.08em 0;
-  }
-
-  .projects-line-1,
-  .projects-line-2 {
-    font-size: clamp(2.6rem, 7vw, 5.8rem);
-  }
-
-  .projects-line-1 {
-    margin-bottom: 0.06em;
-    padding-left: clamp(1.75rem, 5.5vw, 4.5rem);
-  }
-
-  .projects-line-inner {
-    display: inline-block;
-    transform: translateY(110%);
-  }
-
-  .projects-text-reveal {
-    position: relative;
-    display: inline-block;
-  }
-
-  .projects-text-base {
-    color: rgba(10, 10, 10, 0.1);
-  }
-
-  .projects-text-fill {
-    position: absolute;
-    inset: 0;
-    color: var(--text);
-    clip-path: inset(0 100% 0 0);
-    will-change: clip-path;
-  }
-
-  .projects-line-2-row {
-    display: block;
-    width: 100%;
-  }
-
-  .projects-squiggle {
-    grid-column: 2;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+  .work-mobile-heading { display: none; }
+  .work-filters {
+    grid-row: 2;
     align-self: center;
-    color: var(--text);
-    opacity: 0;
-    transform: translateX(-24px);
-    transition: color 0.25s var(--ease);
-    padding-right: clamp(8px, 2vw, 24px);
-  }
-
-  .projects-squiggle:hover { color: var(--accent); }
-
-  .projects-squiggle svg {
-    width: clamp(72px, 11vw, 130px);
-    height: auto;
-    display: block;
-  }
-
-  .projects-squiggle path {
-    stroke: currentColor;
-  }
-
-  /* Social pills — right column */
-  .projects-socials {
-    grid-column: 3;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 12px;
-    flex-shrink: 0;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .work-filter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(17, 17, 17, 0.38);
+    transition: color 0.25s var(--ease);
+  }
+  .work-filter-mark {
+    width: 10px;
+    font-size: 0.62rem;
+    line-height: 1;
+    color: inherit;
+  }
+  .work-filter-mark::before { content: "+"; }
+  .work-filter.is-active .work-filter-mark::before { content: ""; }
+  .work-filter.is-active .work-filter-mark {
+    width: 7px;
+    height: 7px;
+    background: #111;
     align-self: center;
   }
-
-  .projects-social-pill {
+  .work-filter:hover { color: #111; }
+  .work-filter.is-active { color: #111; font-weight: 700; }
+  .work-view {
+    grid-row: 3;
+    align-self: end;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 118px;
-    padding: 11px 22px;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text);
-    background: transparent;
-    opacity: 0;
-    transform: translateX(24px);
-    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
-  }
-
-  .projects-social-pill:hover {
-    background: var(--text);
-    color: #fff;
-    border-color: var(--text);
-    transform: translateX(0) translateY(-2px);
-  }
-
-  @media (max-width: 980px) {
-    .projects-hero { padding: calc(var(--nav-h) + 32px) 28px 64px; }
-    .projects-hero-inner {
-      position: relative;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-right: 0;
-    }
-    .projects-heading,
-    .projects-squiggle {
-      grid-column: 1;
-    }
-    .projects-squiggle {
-      justify-content: flex-start;
-      padding-right: 0;
-    }
-    .projects-socials {
-      position: absolute;
-      top: 300px;
-      right: 0;
-      z-index: 2;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .projects-hero { padding: calc(var(--nav-h) + 24px) 20px 48px; }
-    .projects-line-1 { padding-left: 1.25rem; }
-    .projects-socials {
-      top: 280px;
-      right: 0;
-      gap: 10px;
-    }
-    .projects-social-pill {
-      min-width: 110px;
-      padding: 10px 20px;
-      font-size: 0.8rem;
-    }
-  }
-
-  /* ============ PROJECTS SHOWCASE ============ */
-  .projects-showcase {
-    width: 100%;
-    padding: clamp(48px, 6vw, 88px) 0 clamp(96px, 10vw, 140px);
-    overflow-x: clip;
-  }
-
-  .projects-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 24px;
-    padding: 0 clamp(48px, 5vw, 80px) clamp(36px, 5vw, 52px);
-  }
-
-  .projects-filter-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .projects-filter-chips {
-    display: flex;
-    flex-wrap: wrap;
     gap: 10px;
   }
-
-  .projects-filter-chip {
-    padding: 11px 22px;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--text);
-    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
-  }
-
-  .projects-filter-chip:hover {
-    border-color: var(--text);
-    transform: translateY(-2px);
-  }
-
-  .projects-filter-chip.is-active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-
-  .project-row.is-filter-hidden {
-    display: none;
-  }
-
-  .projects-empty {
-    display: none;
-    padding: 48px clamp(48px, 5vw, 80px) 0;
-    font-size: 1rem;
-    color: var(--text-muted);
-  }
-
-  .projects-empty.is-visible {
-    display: block;
-  }
-
-  .project-row {
-    display: grid;
-    grid-template-columns: minmax(280px, 40vw) minmax(0, 1fr);
-    gap: clamp(40px, 6vw, 88px);
-    align-items: center;
-    min-height: clamp(300px, 36vh, 440px);
-    padding-left: clamp(48px, 5vw, 80px);
-    margin-bottom: clamp(72px, 10vw, 120px);
-  }
-
-  .project-row:last-child { margin-bottom: 0; }
-
-  .project-row:not(.project-row--reverse) .project-media {
-    width: calc(100% + (50vw - 50%));
-    margin-right: calc(50% - 50vw);
-  }
-
-  .project-row--reverse {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 40vw);
-    padding-left: 0;
-    padding-right: clamp(48px, 5vw, 80px);
-  }
-
-  .project-row--reverse .project-info { grid-column: 2; grid-row: 1; }
-  .project-row--reverse .project-media {
-    grid-column: 1;
-    grid-row: 1;
-    width: calc(100% + (50vw - 50%));
-    margin-left: calc(50% - 50vw);
-  }
-
-  .project-info-inner {
-    max-width: 360px;
-    padding-top: 8px;
-  }
-
-  .project-row--reverse .project-info-inner {
-    margin-left: auto;
-    text-align: left;
-  }
-
-  .project-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.2rem, 4.8vw, 3.75rem);
-    letter-spacing: -0.03em;
-    line-height: 0.98;
+  .work-view button {
+    padding: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 16px;
+    color: rgba(17, 17, 17, 0.34);
   }
-
-  .project-tags {
-    font-size: clamp(0.95rem, 1.35vw, 1.08rem);
-    font-weight: 400;
-    color: var(--text-muted);
-    line-height: 1.55;
-    margin-bottom: 32px;
-  }
-
-  .project-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 30px;
-    border: 1px solid var(--text);
-    border-radius: 100px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text);
-    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
-  }
-
-  .project-cta:hover {
-    background: var(--text);
+  .work-view button.is-active {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #111;
     color: #fff;
-    transform: translateY(-2px);
   }
 
-  .project-media {
+  .work-stage {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(var(--nav-h) + 16px) 0 12vh;
+  }
+  .work-frame {
+    position: relative;
+    display: block;
+    height: calc(100dvh - 128px);
+    width: auto;
+    max-width: min(100%, 700px);
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: clamp(16px, 2.2vw, 24px);
-    background: transparent;
-    align-self: center;
-    transform: rotate(-2.8deg);
-    transform-origin: center center;
+    background: #ddd;
   }
-
-  .project-row--reverse .project-media {
-    transform: rotate(2.8deg);
-  }
-
-  .project-media-inner {
-    overflow: hidden;
-    border-radius: inherit;
-    will-change: transform;
-    backface-visibility: hidden;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .project-media img {
+  .work-frame img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 11;
-    min-height: clamp(200px, 28vh, 340px);
-    max-height: 360px;
+    height: 100%;
     object-fit: cover;
-    transform: scale(1.04);
   }
-
-  @media (max-width: 980px) {
-    .projects-showcase { padding: 32px 0 88px; }
-    .projects-filter { padding: 0 28px 28px; gap: 12px 16px; }
-
-    .project-row,
-    .project-row--reverse {
-      grid-template-columns: 1fr;
-      gap: 28px;
-      min-height: auto;
-      margin-bottom: 72px;
-      padding-left: 28px;
-      padding-right: 28px;
-    }
-
-    .project-row:not(.project-row--reverse) .project-media,
-    .project-row--reverse .project-media {
-      width: 100%;
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .project-row--reverse .project-info,
-    .project-row--reverse .project-media {
-      grid-column: auto;
-      grid-row: auto;
-    }
-
-    .project-row--reverse .project-info-inner {
-      margin-left: 0;
-    }
-
-    .project-info { order: 1; }
-    .project-media { order: 2; }
-
-    .project-media img {
-      min-height: 200px;
-      max-height: 280px;
-      aspect-ratio: 16 / 10;
-      transform: scale(1.03);
-    }
-
-    .project-media,
-    .project-row--reverse .project-media {
-      transform: rotate(-1.5deg);
-    }
-
-    .project-row--reverse .project-media {
-      transform: rotate(1.5deg);
-    }
+  .work-stage { gap: 10px; }
+  .work-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 54%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+    color: #fff;
   }
-
-  @media (max-width: 640px) {
-    .projects-showcase { padding: 24px 0 72px; }
-    .projects-filter { padding: 0 20px 24px; }
-    .projects-filter-chip { padding: 10px 16px; font-size: 0.78rem; }
-
-    .project-row,
-    .project-row--reverse {
-      padding-left: 20px;
-      padding-right: 20px;
-      margin-bottom: 56px;
-    }
-
-    .project-name { font-size: clamp(1.85rem, 9vw, 2.5rem); }
-    .project-tags { margin-bottom: 24px; }
-  }
-
-  /* ============ CTA — TIME TO ROAR ============ */
-  .projects-cta {
-    position: relative;
-    min-height: clamp(320px, 48vh, 520px);
-    padding: clamp(64px, 8vw, 120px) clamp(48px, 5vw, 80px);
-    background: var(--bg);
-    overflow: hidden;
-  }
-
-  .projects-cta-inner {
-    position: relative;
-    max-width: 1440px;
-    min-height: clamp(240px, 36vh, 400px);
-    margin: 0 auto;
-  }
-
-  .projects-cta-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
-    color: var(--text);
-  }
-
-  .projects-cta-line {
-    display: block;
-    font-size: clamp(2.2rem, 7vw, 5.5rem);
+  .work-client {
+    margin-bottom: 6px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  }
+  .work-title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+  }
+  .work-rule {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.82);
+  }
+  .work-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 
-  .projects-cta-line:first-child {
-    padding-left: clamp(1.75rem, 5.5vw, 4.5rem);
+  .work-thumbs {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    min-height: 0;
+    overflow-x: visible;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 17, 17, 0.28) transparent;
+    padding: calc(var(--nav-h) + 8px) 20px 22px 22px;
   }
-
-  .projects-cta-line + .projects-cta-line {
-    margin-top: 0.02em;
+  .work-rail-plus {
+    position: absolute;
+    z-index: 2;
+    color: #111;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: top 0.35s var(--ease), left 0.35s var(--ease);
   }
-
-  .projects-cta-reveal {
-    position: relative;
-    display: inline-block;
+  .work-rail-plus-left { left: 2px; }
+  .work-rail-plus-right { right: 2px; }
+  .work-thumb {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    opacity: 0.78;
+    filter: grayscale(1);
+    transform-origin: right center;
+    transition: width 0.35s var(--ease), height 0.35s var(--ease), opacity 0.3s var(--ease), filter 0.3s var(--ease);
   }
-
-  .projects-cta-base {
-    color: rgba(10, 10, 10, 0.1);
+  .work-thumb.is-active {
+    width: 74px;
+    height: 74px;
   }
+  .work-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .work-thumb:hover, .work-thumb.is-active { opacity: 1; filter: none; }
 
-  .projects-cta-fill {
+  .work-grid {
+    display: none;
+    grid-column: 2 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-content: start;
+    padding-top: 12px;
+    padding-bottom: 24px;
+  }
+  .work.is-grid .work-pin { min-height: 100vh; min-height: 100dvh; }
+  .work.is-grid .work-stage, .work.is-grid .work-thumbs { display: none; }
+  .work.is-grid .work-grid { display: grid; padding-top: calc(var(--nav-h) + 16px); }
+  .work-track { display: contents; }
+  .work-card { display: block; min-width: 0; color: #fff; }
+  .work-card-media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #ddd; }
+  .work-card img {
     position: absolute;
     inset: 0;
-    color: var(--text);
-    clip-path: inset(0 100% 0 0);
-    will-change: clip-path;
-  }
-
-  .projects-cta-btn {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 32px;
-    border-radius: 100px;
-    background: var(--text);
-    color: #fff;
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
-  }
-
-  .projects-cta-btn:hover {
-    background: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 980px) {
-    .projects-cta {
-      padding: 56px 28px 72px;
-      min-height: auto;
-    }
-
-    .projects-cta-inner {
-      min-height: clamp(280px, 42vh, 420px);
-    }
-
-    .projects-cta-btn {
-      position: relative;
-      right: auto;
-      bottom: auto;
-      margin-top: 40px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .projects-cta { padding: 48px 20px 64px; }
-    .projects-cta-line { font-size: clamp(1.85rem, 9vw, 2.6rem); }
-    .projects-cta-line:first-child { padding-left: 1.25rem; }
-    .projects-cta-btn { margin-top: 32px; padding: 12px 26px; font-size: 0.88rem; }
-  }
-
-  /* ============ PRE-FOOTER BAR ============ */
-  .projects-prefooter {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-  }
-
-  .projects-prefooter-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: clamp(36px, 4vw, 52px) clamp(48px, 5vw, 80px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
-    gap: clamp(32px, 5vw, 64px);
-    align-items: start;
-  }
-
-  .prefooter-newsletter-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-    letter-spacing: -0.03em;
-    margin-bottom: 18px;
-    color: var(--text);
-  }
-
-  .prefooter-form {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .prefooter-input {
-    width: 100%;
-    padding: 16px 62px 16px 22px;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    background: transparent;
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.3s var(--ease);
-  }
-
-  .prefooter-input::placeholder { color: var(--text-muted); }
-
-  .prefooter-input:focus {
-    border-color: rgba(10, 10, 10, 0.35);
-  }
-
-  .prefooter-submit {
-    position: absolute;
-    right: 6px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--text);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.3s var(--ease), transform 0.3s var(--ease);
-  }
-
-  .prefooter-submit svg {
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .prefooter-submit:hover {
-    background: var(--accent);
-    transform: scale(1.04);
-  }
-
-  .prefooter-contacts {
-    display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.42fr) minmax(0, 0.88fr);
-    gap: clamp(14px, 2.2vw, 28px);
-    align-items: start;
-    padding-top: 4px;
-  }
-
-  .prefooter-contact:last-child {
-    padding-left: clamp(16px, 2.8vw, 36px);
-  }
-
-  .prefooter-contact:nth-child(2) .prefooter-value {
-    white-space: nowrap;
-    font-size: clamp(0.92rem, 1.25vw, 1.12rem);
-  }
-
-  .prefooter-label {
     display: block;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin-bottom: 10px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: none;
+    transition: opacity 0.45s var(--ease), filter 0.45s var(--ease), transform 0.55s var(--ease);
+  }
+  .work-card-img-alt { opacity: 0; }
+  .work-card-meta {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 18px 18px 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.62) 100%);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .work-card-client { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+  .work-card-title { display: block; font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1; color: #fff; }
+  .work-card:hover img, .work-card:focus-visible img { filter: none; transform: scale(1.04); }
+  .work-card:hover .work-card-img, .work-card:focus-visible .work-card-img { opacity: 0; }
+  .work-card:hover .work-card-img-alt, .work-card:focus-visible .work-card-img-alt { opacity: 1; }
+  .work-card:hover .work-card-meta, .work-card:focus-visible .work-card-meta { opacity: 1; transform: none; }
+  .work-grid:has(.work-card:hover) .work-card:not(:hover) img,
+  .work-grid:has(.work-card:focus-visible) .work-card:not(:focus-visible):not(:hover) img { filter: grayscale(1); transform: none; }
+  .work-empty { display: none; grid-column: 2 / -1; align-self: center; justify-self: center; color: rgba(17, 17, 17, 0.5); }
+  .work.is-empty .work-empty { display: block; }
+  .work.is-empty .work-stage, .work.is-empty .work-thumbs, .work.is-empty .work-grid { visibility: hidden; }
+  .work.is-grid .work-side { position: sticky; top: calc(var(--nav-h) + 8px); height: calc(100dvh - var(--nav-h) - 28px); }
+
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  .prefooter-value {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-    color: var(--text);
-    transition: color 0.25s var(--ease);
-    word-break: break-word;
-  }
-
-  a.prefooter-value:hover { color: var(--accent); }
-
-  @media (max-width: 980px) {
-    .projects-prefooter-inner {
-      grid-template-columns: 1fr;
-      padding: 36px 28px;
-      gap: 36px;
+  @media (max-width: 900px) {
+    .work-pin {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: calc(var(--nav-h) + 12px) 16px 28px;
+      gap: 18px;
     }
-
-    .prefooter-contacts {
-      grid-template-columns: 1fr;
-      gap: 24px;
+    .work-side {
+      position: static;
+      order: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: auto;
+      padding: 0;
     }
-
-    .prefooter-contact:last-child { padding-left: 0; }
-
-    .prefooter-contact:nth-child(2) .prefooter-value {
-      white-space: normal;
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
+    .work-filters { display: none; }
+    .work-side {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 16px 14px;
     }
-  }
+    .work-mobile-heading {
+      display: block;
+      grid-column: 1;
+      grid-row: 1;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .work-view {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .work-view button,
+    .work-view button.is-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      color: rgba(17, 17, 17, 0.34);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+    .work-view button::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: rgba(17, 17, 17, 0.28);
+    }
+    .work-view button.is-active { color: #111; }
+    .work-view button.is-active::before { background: #111; }
+    .work-thumbs { display: none; }
+    .work-stage { order: 3; }
+    .work-grid, .work-empty { order: 4; }
+    .work-grid { width: 100%; grid-template-columns: 1fr; grid-column: auto; }
+    .work.is-grid .work-grid { padding-top: 0; }
+    .work-empty { grid-column: auto; }
+    .work.is-grid .work-pin { min-height: 0; }
+    .work.is-grid .work-side { position: static; height: auto; }
 
-  @media (max-width: 640px) {
-    .projects-prefooter-inner { padding: 32px 20px; }
-    .prefooter-input { padding: 14px 58px 14px 18px; font-size: 0.88rem; }
-    .prefooter-submit { width: 38px; height: 38px; }
+    .work:not(.is-grid) .work-pin {
+      padding: calc(var(--nav-h) + 4px) 0 40px;
+      gap: 0;
+    }
+    .work:not(.is-grid) .work-stage {
+      width: 100%;
+      align-items: stretch;
+      padding: 0;
+      gap: 28px;
+    }
+    .work:not(.is-grid) .work-frame {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: auto;
+      overflow: visible;
+      background: transparent;
+    }
+    .work:not(.is-grid) .work-frame img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      filter: none;
+      background: #ddd;
+    }
+    .work:not(.is-grid) .work-caption {
+      position: static;
+      align-items: flex-start;
+      text-align: left;
+      padding: 10px 16px 0;
+      color: #111;
+    }
+    .work:not(.is-grid) .work-title {
+      order: 1;
+      font-size: clamp(1.7rem, 7.2vw, 2.15rem);
+      color: #111;
+      text-shadow: none;
+    }
+    .work:not(.is-grid) .work-client {
+      order: 2;
+      margin: 4px 0 0;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: rgba(17, 17, 17, 0.55);
+      text-shadow: none;
+    }
+    .work:not(.is-grid) .work-rule { display: none; }
+
+    .work.is-grid .work-pin {
+      padding: calc(var(--nav-h) + 4px) 0 18px;
+      gap: 0;
+    }
+    .work.is-grid .work-side {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 16px 14px;
+    }
+    .work.is-grid .work-mobile-heading { grid-column: 1; grid-row: 1; }
+    .work.is-grid .work-view { grid-column: 2; grid-row: 1; }
+    .work.is-grid .work-mobile-heading {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .work.is-grid .work-filters { display: none; }
+    .work.is-grid .work-view {
+      align-self: center;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .work.is-grid .work-view button,
+    .work.is-grid .work-view button.is-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      color: rgba(17, 17, 17, 0.34);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+    .work.is-grid .work-view button::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: rgba(17, 17, 17, 0.28);
+    }
+    .work.is-grid .work-view button.is-active { color: #111; }
+    .work.is-grid .work-view button.is-active::before { background: #111; }
+    .work.is-grid .work-grid {
+      display: block;
+      position: relative;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+    }
+    .work.is-grid .work-track {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      width: 100%;
+      transform: translate3d(calc(var(--work-shift, 0) * -100%), 0, 0);
+      transition: transform var(--slide-ms, 360ms) cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+    .work.is-grid .work-track.is-instant { transition: none; }
+    .work.is-grid .work-card {
+      display: block;
+      flex: 0 0 100%;
+      width: 100%;
+      position: relative;
+    }
+    .work.is-grid .work-card-media {
+      width: 100%;
+      aspect-ratio: auto;
+      height: min(68dvh, 560px);
+    }
+    .work.is-grid .work-card img,
+    .work.is-grid .work-card:hover img,
+    .work.is-grid .work-card:focus-visible img,
+    .work.is-grid .work-grid:has(.work-card:hover) .work-card img,
+    .work.is-grid .work-grid:has(.work-card:focus-visible) .work-card img {
+      filter: none;
+      transform: none;
+    }
+    .work.is-grid .work-card-img,
+    .work.is-grid .work-card:hover .work-card-img,
+    .work.is-grid .work-card:focus-visible .work-card-img { opacity: 1; }
+    .work.is-grid .work-card-img-alt,
+    .work.is-grid .work-card:hover .work-card-img-alt,
+    .work.is-grid .work-card:focus-visible .work-card-img-alt { opacity: 0; }
+    .work.is-grid .work-card-meta,
+    .work.is-grid .work-card:hover .work-card-meta,
+    .work.is-grid .work-card:focus-visible .work-card-meta {
+      opacity: 1;
+      transform: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 24px 20px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 100%);
+    }
+    .work.is-grid .work-card-client {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+    .work.is-grid .work-card-title {
+      font-size: clamp(2rem, 8.4vw, 2.7rem);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+    }
+    .work.is-grid .work-thumbs {
+      display: flex;
+      position: relative;
+      order: 5;
+      width: 100%;
+      height: auto;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px 10px 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .work.is-grid .work-thumbs::-webkit-scrollbar { display: none; }
+    .work.is-grid .work-thumb,
+    .work.is-grid .work-thumb.is-active {
+      width: 58px;
+      height: 58px;
+      opacity: 1;
+      filter: grayscale(1);
+    }
+    .work.is-grid .work-thumb.is-active { filter: none; }
+    .work.is-grid .work-rail-plus { display: none; }
   }
 
   /* ============ FOOTER ============ */
@@ -1175,7 +1028,7 @@
       <nav class="menu-nav" aria-label="Navigation principale">
         <a href="index.html" class="menu-link"><span class="menu-link-index">01</span><span class="menu-link-label">Accueil</span><span class="menu-link-plus">+</span></a>
         <a href="about.html" class="menu-link"><span class="menu-link-index">02</span><span class="menu-link-label">À propos</span><span class="menu-link-plus">+</span></a>
-        <a href="projets.html" class="menu-link"><span class="menu-link-index">03</span><span class="menu-link-label">Projets</span><span class="menu-link-plus">+</span></a>
+        <a href="projets.html" class="menu-link"><span class="menu-link-index">03</span><span class="menu-link-label">Work</span><span class="menu-link-plus">+</span></a>
         <a href="#" class="menu-link"><span class="menu-link-index">04</span><span class="menu-link-label">Compétences</span><span class="menu-link-plus">+</span></a>
         <a href="services.html" class="menu-link"><span class="menu-link-index">05</span><span class="menu-link-label">Services</span><span class="menu-link-plus">+</span></a>
         <a href="contact.html" class="menu-link"><span class="menu-link-index">06</span><span class="menu-link-label">Contact</span><span class="menu-link-plus">+</span></a>
@@ -1208,176 +1061,59 @@
   </div>
 </div>
 
-<section class="projects-hero" id="projets">
-  <div class="projects-hero-inner">
-    <div class="projects-heading">
-      <h1 class="projects-title">
-        <span class="projects-line projects-line-1">
-          <span class="projects-line-mask">
-            <span class="projects-line-inner">
-              <span class="projects-text-reveal">
-                <span class="projects-text-base">RECENT</span>
-                <span class="projects-text-fill">RECENT</span>
-              </span>
-            </span>
-          </span>
-        </span>
-        <span class="projects-line-2-row">
-          <span class="projects-line projects-line-2">
-            <span class="projects-line-mask">
-              <span class="projects-line-inner">
-                <span class="projects-text-reveal">
-                  <span class="projects-text-base">WORK</span>
-                  <span class="projects-text-fill">WORK</span>
-                </span>
-              </span>
-            </span>
-          </span>
-        </span>
-      </h1>
-    </div>
+<main>
+  <section class="work" id="work" aria-label="Work">
+    <div class="work-shell" id="workShell">
+      <div class="work-pin">
+        <aside class="work-side">
+          <p class="work-mobile-heading">Work</p>
+          <div class="work-filters" role="tablist" aria-label="Filtres">
+            <button type="button" class="work-filter is-active" data-filter="all"><span class="work-filter-mark" aria-hidden="true"></span><span>All Work</span></button>
+            <button type="button" class="work-filter" data-filter="landing"><span class="work-filter-mark" aria-hidden="true"></span><span>Landing Pages</span><span class="work-filter-count">(0)</span></button>
+            <button type="button" class="work-filter" data-filter="dashboard"><span class="work-filter-mark" aria-hidden="true"></span><span>Dashboard</span><span class="work-filter-count">(0)</span></button>
+            <button type="button" class="work-filter" data-filter="mobile"><span class="work-filter-mark" aria-hidden="true"></span><span>Application Mobile</span><span class="work-filter-count">(0)</span></button>
+            <button type="button" class="work-filter" data-filter="saas"><span class="work-filter-mark" aria-hidden="true"></span><span>SaaS Application</span><span class="work-filter-count">(0)</span></button>
+            <button type="button" class="work-filter" data-filter="stores"><span class="work-filter-mark" aria-hidden="true"></span><span>Stores</span><span class="work-filter-count">(0)</span></button>
+          </div>
+          <div class="work-view" role="group" aria-label="Affichage">
+            <button type="button" class="is-active" data-view="list">List</button>
+            <button type="button" data-view="grid">Grid</button>
+          </div>
+        </aside>
 
-    <a href="#projects-socials" class="projects-squiggle" aria-label="Voir les réseaux sociaux">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 135 130" fill="none" aria-hidden="true">
-        <g transform="matrix(0,1,1,0,0,0)">
-          <path d="M58.2803 1.15449C63.3023 14.3017 71.049 54.3533 48.1082 67.0973C36.1831 73.4283 11.7107 77.3064 2.37778 43.9355C-1.14293 31.3468 9.61622 20.8908 32.0893 28.8395C45.055 33.4255 76.4207 44.0467 90.5787 70.0771C98.0511 83.8154 104.166 111.84 99.1745 129.671M99.1745 129.671C100.942 121.014 108.128 104.495 122.737 107.673M99.1745 129.671C100.181 123.978 97.0522 110.014 76.485 99.698M75.3644 33.2431C80.479 35.6688 96.6446 46.4742 101.81 64.2891" stroke-width="1.5"></path>
-        </g>
-      </svg>
-    </a>
+        <div class="work-stage" id="workStage"></div>
 
-    <aside class="projects-socials" id="projects-socials" aria-label="Réseaux sociaux">
-      <a href="https://linkedin.com/" class="projects-social-pill" target="_blank" rel="noopener">Linkedin</a>
-      <a href="https://instagram.com/" class="projects-social-pill" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://dribbble.com/" class="projects-social-pill" target="_blank" rel="noopener">Dribbble</a>
-      <a href="https://behance.net/" class="projects-social-pill" target="_blank" rel="noopener">Behance</a>
-    </aside>
-  </div>
-</section>
-
-<section class="projects-showcase" aria-label="Liste des projets">
-
-  <div class="projects-filter">
-    <span class="projects-filter-label">Filtrer</span>
-    <div class="projects-filter-chips" role="tablist" aria-label="Catégories de projets">
-      <button type="button" class="projects-filter-chip is-active" data-filter="all" role="tab" aria-selected="true">Tous</button>
-      <button type="button" class="projects-filter-chip" data-filter="fullstack" role="tab" aria-selected="false">Full Stack</button>
-      <button type="button" class="projects-filter-chip" data-filter="backend" role="tab" aria-selected="false">Backend</button>
-      <button type="button" class="projects-filter-chip" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-    </div>
-  </div>
-
-  <p class="projects-empty" id="projectsEmpty" aria-live="polite">Aucun projet dans cette catégorie pour le moment.</p>
-
-  <article class="project-row" data-category="frontend">
-    <div class="project-info">
-      <div class="project-info-inner">
-        <h2 class="project-name">Taller Alvarado</h2>
-        <p class="project-tags">Research, UX, UI Design</p>
-        <a href="#" class="project-cta">View project</a>
+        <div class="work-thumbs" id="workThumbs" aria-label="Projets">
+          <span class="work-rail-plus work-rail-plus-left" id="workPlusLeft" aria-hidden="true">+</span>
+          <span class="work-rail-plus work-rail-plus-right" id="workPlusRight" aria-hidden="true">+</span>
+        </div>
+        <div class="work-grid" id="workGrid"></div>
+        <p class="work-empty" id="workEmpty">Aucun projet dans cette catégorie.</p>
       </div>
     </div>
-    <div class="project-media">
-      <div class="project-media-inner">
-        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80" alt="Taller Alvarado — aperçu du projet" loading="lazy">
-      </div>
-    </div>
-  </article>
+  </section>
 
-  <article class="project-row project-row--reverse" data-category="frontend">
-    <div class="project-info">
-      <div class="project-info-inner">
-        <h2 class="project-name">Nova Commerce</h2>
-        <p class="project-tags">E-commerce, Frontend, React</p>
-        <a href="#" class="project-cta">View project</a>
-      </div>
-    </div>
-    <div class="project-media">
-      <div class="project-media-inner">
-        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80" alt="Nova Commerce — aperçu du projet" loading="lazy">
-      </div>
-    </div>
-  </article>
+  <!--
+    PROJETS PLACEHOLDER — remplacer pour chaque projet :
+    image, titre, client, catégorie, lien.
+    Catégories : landing | dashboard | mobile | saas | stores
+  -->
+  <template id="workData">
+    <!-- PROJET 1 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: landing -->
+    <article data-category="landing" data-client="Atlas Studio" data-title="Atlas Landing" data-image="image/work/01.jpg" data-image-hover="image/work/01b.jpg" data-href="#"></article>
+    <!-- PROJET 2 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: dashboard -->
+    <article data-category="dashboard" data-client="Nexa" data-title="Nexa Board" data-image="image/work/02.jpg" data-image-hover="image/work/02b.jpg" data-href="#"></article>
+    <!-- PROJET 3 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: mobile -->
+    <article data-category="mobile" data-client="Orbit" data-title="Orbit Fit" data-image="image/work/03.jpg" data-image-hover="image/work/03b.jpg" data-href="#"></article>
+    <!-- PROJET 4 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: saas -->
+    <article data-category="saas" data-client="Helio" data-title="Helio CRM" data-image="image/work/04.jpg" data-image-hover="image/work/04b.jpg" data-href="#"></article>
+    <!-- PROJET 5 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: stores -->
+    <article data-category="stores" data-client="Maison Lina" data-title="Maison Store" data-image="image/work/05.jpg" data-image-hover="image/work/05b.jpg" data-href="#"></article>
+    <!-- PROJET 6 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: landing -->
+    <article data-category="landing" data-client="Nova" data-title="Nova Launch" data-image="image/work/06.jpg" data-image-hover="image/work/06b.jpg" data-href="#"></article>
+  </template>
+</main>
 
-  <article class="project-row" data-category="backend">
-    <div class="project-info">
-      <div class="project-info-inner">
-        <h2 class="project-name">Pulse Banking</h2>
-        <p class="project-tags">Mobile App, UI Design, Fintech</p>
-        <a href="#" class="project-cta">View project</a>
-      </div>
-    </div>
-    <div class="project-media">
-      <div class="project-media-inner">
-        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80" alt="Pulse Banking — aperçu du projet" loading="lazy">
-      </div>
-    </div>
-  </article>
-
-  <article class="project-row project-row--reverse" data-category="fullstack">
-    <div class="project-info">
-      <div class="project-info-inner">
-        <h2 class="project-name">Studio Forma</h2>
-        <p class="project-tags">Branding, Web Design, Development</p>
-        <a href="#" class="project-cta">View project</a>
-      </div>
-    </div>
-    <div class="project-media">
-      <div class="project-media-inner">
-        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=80" alt="Studio Forma — aperçu du projet" loading="lazy">
-      </div>
-    </div>
-  </article>
-
-</section>
-
-<section class="projects-cta" id="projects-cta">
-  <div class="projects-cta-inner">
-    <h2 class="projects-cta-title">
-      <span class="projects-cta-line">
-        <span class="projects-cta-reveal">
-          <span class="projects-cta-base">TIME TO</span>
-          <span class="projects-cta-fill">TIME TO</span>
-        </span>
-      </span>
-      <span class="projects-cta-line">
-        <span class="projects-cta-reveal">
-          <span class="projects-cta-base">ROAR!</span>
-          <span class="projects-cta-fill">ROAR!</span>
-        </span>
-      </span>
-    </h2>
-    <a href="contact.html" class="projects-cta-btn">Let's talk!</a>
-  </div>
-</section>
-
-<section class="projects-prefooter" aria-label="Newsletter et contact">
-  <div class="projects-prefooter-inner">
-    <div class="prefooter-newsletter">
-      <h3 class="prefooter-newsletter-title">Our Newsletter</h3>
-      <form class="prefooter-form" id="newsletterForm" action="#" method="post">
-        <input class="prefooter-input" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-        <button class="prefooter-submit" type="submit" aria-label="S'inscrire à la newsletter">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </button>
-      </form>
-    </div>
-
-    <div class="prefooter-contacts">
-      <div class="prefooter-contact">
-        <span class="prefooter-label">Call us</span>
-        <a href="tel:+212690815605" class="prefooter-value">+212 690 815 605</a>
-      </div>
-      <div class="prefooter-contact">
-        <span class="prefooter-label">Drop us a line</span>
-        <a href="mailto:mohammedbouzi177@gmail.com" class="prefooter-value">mohammedbouzi177@gmail.com</a>
-      </div>
-      <div class="prefooter-contact">
-        <span class="prefooter-label">LinkedIn</span>
-        <a href="https://linkedin.com/" class="prefooter-value" target="_blank" rel="noopener">Mohamed Bouzayan</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer class="footer" id="siteFooter">
 
@@ -1410,7 +1146,7 @@
         <a href="index.html" class="pill-link">Accueil</a>
         <a href="about.html" class="pill-link">À propos</a>
         <a href="services.html" class="pill-link">Services</a>
-        <a href="projets.html" class="pill-link">Projets</a>
+        <a href="projets.html" class="pill-link">Work</a>
         <a href="#" class="pill-link">Compétences</a>
         <a href="#" class="pill-link">Blog</a>
         <a href="contact.html" class="pill-link">Contact</a>
@@ -1442,119 +1178,249 @@
 <script src="preloader.js"></script>
 <script>
   whenPreloaderDone(function startProjectsPage() {
-  gsap.registerPlugin(ScrollTrigger);
+  const work = document.getElementById('work');
+  const workShell = document.getElementById('workShell');
+  const workThumbs = document.getElementById('workThumbs');
+  const workGrid = document.getElementById('workGrid');
+  const workStage = document.getElementById('workStage');
+  const projects = [...document.getElementById('workData').content.querySelectorAll('article')].map((el) => ({
+    category: el.dataset.category,
+    client: el.dataset.client,
+    title: el.dataset.title,
+    image: el.dataset.image,
+    imageHover: el.dataset.imageHover || el.dataset.image,
+    href: el.dataset.href,
+  }));
 
-  const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-  heroTl
-    .to('.projects-line-inner', { y: 0, duration: 1, stagger: 0.14 })
-    .to('.projects-text-fill', {
-      clipPath: 'inset(0 0% 0 0)',
-      duration: 1.15,
-      stagger: 0.22,
-      ease: 'power3.inOut',
-    }, '-=0.45')
-    .to('.projects-squiggle', { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' }, '-=0.55')
-    .to('.projects-social-pill', { opacity: 1, x: 0, stagger: 0.08, duration: 0.55, ease: 'power3.out' }, '-=0.45');
+  let filter = 'all';
+  let view = 'list';
+  let active = 0;
+  let visible = projects.slice();
+  let gridSlideToken = 0;
 
-  document.querySelectorAll('.project-row').forEach((row) => {
-    const isReverse = row.classList.contains('project-row--reverse');
-    const mediaInner = row.querySelector('.project-media-inner');
-    const infoInner = row.querySelector('.project-info-inner');
-    const startX = isReverse ? -105 : 105;
+  function pad(n) { return String(n).padStart(2, '0'); }
 
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: row,
-        start: 'top 92%',
-        end: 'top 26%',
-        scrub: 1.6,
-      },
-    })
-      .fromTo(mediaInner, { xPercent: startX, force3D: true }, { xPercent: 0, ease: 'none', force3D: true })
-      .fromTo(infoInner, { y: 32, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0);
+  function updateFilterCounts() {
+    document.querySelectorAll('.work-filter').forEach((btn) => {
+      const countEl = btn.querySelector('.work-filter-count');
+      if (!countEl) return;
+      const key = btn.dataset.filter;
+      const count = projects.filter((project) => project.category === key).length;
+      countEl.textContent = `(${count})`;
+    });
+  }
+
+  function placeRailMarks() {
+    const current = workThumbs.querySelector('.work-thumb.is-active');
+    const plusLeft = document.getElementById('workPlusLeft');
+    const plusRight = document.getElementById('workPlusRight');
+    if (!current || !plusLeft || !plusRight) return;
+    const rail = workThumbs.getBoundingClientRect();
+    const thumb = current.getBoundingClientRect();
+    const horizontal = window.matchMedia('(max-width: 900px)').matches;
+    if (horizontal) {
+      const y = thumb.top - rail.top + thumb.height / 2;
+      plusLeft.style.top = `${y}px`;
+      plusRight.style.top = `${y}px`;
+      plusLeft.style.left = `${thumb.left - rail.left - 12}px`;
+      plusRight.style.left = `${thumb.right - rail.left + 4}px`;
+    } else {
+      const y = thumb.top - rail.top + workThumbs.scrollTop + thumb.height / 2;
+      plusLeft.style.top = `${y}px`;
+      plusRight.style.top = `${y}px`;
+      plusLeft.style.left = '';
+      plusRight.style.left = '';
+    }
+  }
+
+  function isMobileWork() {
+    return window.matchMedia('(max-width: 900px)').matches;
+  }
+
+  function syncActiveChrome(scrollThumb) {
+    const cards = [...workGrid.querySelectorAll('.work-card')];
+    [...workThumbs.querySelectorAll('.work-thumb')].forEach((thumb, i) => thumb.classList.toggle('is-active', i === active));
+    cards.forEach((card, i) => card.classList.toggle('is-active', i === active));
+    const current = workThumbs.querySelector('.work-thumb.is-active');
+    if (current && scrollThumb !== false) {
+      const left = current.offsetLeft - (workThumbs.clientWidth - current.clientWidth) / 2;
+      const top = current.offsetTop - (workThumbs.clientHeight - current.clientHeight) / 2;
+      workThumbs.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: 'smooth' });
+    }
+    placeRailMarks();
+    window.setTimeout(placeRailMarks, 380);
+  }
+
+  function placeTrack(index, animate, duration) {
+    const track = workGrid.querySelector('.work-track');
+    if (!track) return;
+    if (duration) workGrid.style.setProperty('--slide-ms', duration + 'ms');
+    if (!animate) track.classList.add('is-instant');
+    else track.classList.remove('is-instant');
+    workGrid.style.setProperty('--work-shift', String(index));
+    if (!animate) {
+      void track.offsetWidth;
+      track.classList.remove('is-instant');
+    }
+  }
+
+  function setActive(index) {
+    if (!visible.length) return;
+    const next = Math.max(0, Math.min(index, visible.length - 1));
+    const prev = active;
+    const shouldSlide = view === 'grid' && isMobileWork() && next !== prev && !!workGrid.querySelector('.work-track');
+    active = next;
+    gridSlideToken += 1;
+    if (!shouldSlide) {
+      placeTrack(active, false);
+      syncActiveChrome();
+      return;
+    }
+    const steps = Math.abs(next - prev);
+    const duration = steps === 1 ? 360 : 180 + steps * 150;
+    placeTrack(next, true, duration);
+    syncActiveChrome();
+  }
+
+  function renderList() {
+    workStage.innerHTML = '';
+    visible.forEach((project, i) => {
+      const link = document.createElement('a');
+      link.className = 'work-frame';
+      link.href = project.href;
+      link.dataset.index = String(i);
+      link.innerHTML = `<img src="${project.image}" alt="${project.title}"><span class="work-caption"><span class="work-client">${project.client}</span><span class="work-title">${project.title}</span><span class="work-rule" aria-hidden="true"></span></span>`;
+      workStage.appendChild(link);
+    });
+  }
+
+  function syncActiveFromScroll() {
+    if (view !== 'list' || !visible.length) return;
+    const frames = [...workStage.querySelectorAll('.work-frame')];
+    if (!frames.length) return;
+    let best = 0;
+    let bestVisible = -1;
+    frames.forEach((frame, i) => {
+      const rect = frame.getBoundingClientRect();
+      const visibleH = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+      if (visibleH > bestVisible) {
+        bestVisible = visibleH;
+        best = i;
+      }
+    });
+    if (best !== active) setActive(best);
+  }
+
+  function scrollToProject(index) {
+    const frame = workStage.querySelectorAll('.work-frame')[index];
+    if (!frame) return;
+    const top = frame.getBoundingClientRect().top + window.scrollY - Math.max(0, (window.innerHeight - frame.offsetHeight) / 2);
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function renderThumbs() {
+    workThumbs.querySelectorAll('.work-thumb').forEach((thumb) => thumb.remove());
+    visible.forEach((project, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'work-thumb' + (i === active ? ' is-active' : '');
+      btn.setAttribute('aria-label', project.title);
+      btn.innerHTML = `<img src="${project.image}" alt="">`;
+      btn.addEventListener('click', () => {
+        if (view === 'list') scrollToProject(i);
+        else setActive(i);
+      });
+      workThumbs.appendChild(btn);
+    });
+    placeRailMarks();
+  }
+
+  function renderGrid() {
+    workGrid.innerHTML = '';
+    const track = document.createElement('div');
+    track.className = 'work-track';
+    visible.forEach((project, i) => {
+      const link = document.createElement('a');
+      link.className = 'work-card' + (i === active ? ' is-active' : '');
+      link.href = project.href;
+      link.dataset.index = String(i);
+      link.innerHTML = `<span class="work-card-media"><img class="work-card-img" src="${project.image}" alt="${project.title}"><img class="work-card-img-alt" src="${project.imageHover}" alt=""><span class="work-card-meta"><span class="work-card-client">${project.client}</span><span class="work-card-title">${project.title}</span></span></span>`;
+      track.appendChild(link);
+    });
+    workGrid.appendChild(track);
+    placeTrack(active, false);
+  }
+
+  function bindSwipe(target) {
+    let startX = 0;
+    let startY = 0;
+    let swiped = false;
+    target.addEventListener('touchstart', (event) => {
+      const touch = event.changedTouches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+      swiped = false;
+    }, { passive: true });
+    target.addEventListener('touchend', (event) => {
+      if (view !== 'grid' || !isMobileWork() || !visible.length) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+      swiped = true;
+      setActive(active + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    target.addEventListener('click', (event) => {
+      if (!swiped) return;
+      event.preventDefault();
+      event.stopPropagation();
+      swiped = false;
+    }, true);
+  }
+
+  function applyFilter(next) {
+    filter = next;
+    visible = projects.filter((project) => filter === 'all' || project.category === filter);
+    active = 0;
+    work.classList.toggle('is-empty', visible.length === 0);
+    document.querySelectorAll('.work-filter').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.filter === filter));
+    renderList();
+    renderThumbs();
+    renderGrid();
+    setActive(0);
+    window.scrollTo({ top: work.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
+    ScrollTrigger.refresh();
+  }
+
+  document.querySelectorAll('.work-filter').forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   });
-
-  /* Project category filter */
-  const filterChips = document.querySelectorAll('.projects-filter-chip');
-  const projectRows = gsap.utils.toArray('.project-row');
-  const projectsEmpty = document.getElementById('projectsEmpty');
-
-  filterChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (chip.classList.contains('is-active')) return;
-
-      filterChips.forEach((item) => {
-        item.classList.remove('is-active');
-        item.setAttribute('aria-selected', 'false');
-      });
-      chip.classList.add('is-active');
-      chip.setAttribute('aria-selected', 'true');
-
-      const filter = chip.dataset.filter;
-      let visibleCount = 0;
-
-      projectRows.forEach((row) => {
-        const match = filter === 'all' || row.dataset.category === filter;
-        if (match) {
-          visibleCount += 1;
-          row.classList.remove('is-filter-hidden');
-          gsap.fromTo(row, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' });
-        } else {
-          gsap.to(row, {
-            opacity: 0,
-            y: 16,
-            duration: 0.28,
-            ease: 'power2.in',
-            onComplete: () => row.classList.add('is-filter-hidden'),
-          });
-        }
-      });
-
-      projectsEmpty.classList.toggle('is-visible', visibleCount === 0);
+  document.querySelectorAll('.work-view button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      view = btn.dataset.view;
+      work.classList.toggle('is-grid', view === 'grid');
+      document.querySelectorAll('.work-view button').forEach((el) => el.classList.toggle('is-active', el === btn));
+      if (view === 'grid') setActive(active);
       ScrollTrigger.refresh();
     });
   });
 
-  gsap.from('.projects-filter', {
-    y: 20,
-    opacity: 0,
-    duration: 0.65,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: '.projects-filter',
-      start: 'top 92%',
-      once: true,
-    },
+  updateFilterCounts();
+  applyFilter('all');
+  window.addEventListener('scroll', syncActiveFromScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    syncActiveFromScroll();
+    placeRailMarks();
+    if (view === 'grid') placeTrack(active, false);
   });
+  workThumbs.addEventListener('scroll', placeRailMarks, { passive: true });
+  bindSwipe(workGrid);
+  bindSwipe(workThumbs);
 
-  const ctaFills = gsap.utils.toArray('.projects-cta-fill');
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: '#projects-cta',
-      start: 'top 85%',
-      end: 'top 25%',
-      scrub: 0.65,
-    },
-  })
-    .fromTo(ctaFills[0], { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none' }, 0)
-    .fromTo(ctaFills[1], { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none' }, 0.35);
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
 
-  gsap.from('.prefooter-newsletter, .prefooter-contact', {
-    y: 28,
-    opacity: 0,
-    duration: 0.7,
-    stagger: 0.1,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: '.projects-prefooter',
-      start: 'top 88%',
-      once: true,
-    },
-  });
-
-  document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-  });
 
   /* Footer wordmark + scroll reveal */
   const wordmark = document.getElementById('wordmark');
