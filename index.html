@@ -918,6 +918,164 @@
       font-size: clamp(1.7rem, 8vw, 2.4rem);
     }
   }
+
+  /* ============ HOME WORK PREVIEW ============ */
+  .home-work {
+    background: #ffffff;
+    color: #0a0a0a;
+    padding: clamp(64px, 8vw, 108px) clamp(20px, 4vw, 56px) clamp(56px, 7vw, 88px);
+  }
+  .home-work-kicker,
+  .home-cta-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-family: 'Inter Tight', var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .home-work-kicker { color: #0a0a0a; }
+  .home-work-kicker span,
+  .home-cta-kicker span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .home-work-title {
+    margin: 0 0 clamp(28px, 4vw, 44px);
+    max-width: 12ch;
+    font-family: 'Bricolage Grotesque', var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+  }
+  .home-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-work-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-height: 280px;
+    background: #eceae6;
+    color: #fff;
+  }
+  .home-work-card img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 32vw, 420px);
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .home-work-card:hover img { transform: scale(1.04); }
+  .home-work-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 28px 22px 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.62) 100%);
+  }
+  .home-work-client {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .home-work-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    line-height: 1;
+  }
+  .home-work-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Inter Tight', var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .home-work-more:hover { transform: translateY(-2px); background: var(--accent); }
+
+  /* ============ HOME CONTACT CTA ============ */
+  .home-cta {
+    background: #0a0a0a;
+    color: #fff;
+    padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 56px);
+  }
+  .home-cta-kicker { color: var(--accent); }
+  .home-cta-title {
+    margin: 0;
+    max-width: 14ch;
+    font-family: 'Bricolage Grotesque', var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 6.4vw, 5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+  }
+  .home-cta-text {
+    max-width: 38ch;
+    margin: 18px 0 0;
+    color: rgba(255, 255, 255, 0.64);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .home-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 8px 8px 8px 26px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Inter Tight', var(--font-body);
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .home-cta-btn:hover { transform: translateY(-2px); background: #ff5248; }
+  .home-cta-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #111;
+  }
+  .home-cta-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 760px) {
+    .home-work-grid { grid-template-columns: 1fr; }
+    .home-work-card img { height: min(72vw, 420px); }
+    .home-cta-btn { width: 100%; justify-content: space-between; }
+  }
 </style>
 <link rel="stylesheet" href="voices.css?v=4">
 <link rel="stylesheet" href="menu-mobile.css?v=scroll1">
@@ -1015,66 +1173,32 @@
   </div>
 </section>
 
-<section class="kxr-root" id="roster" aria-label="Ce que je fais">
-  <div class="kxr-head">
-    <span class="kxr-mark">Mohamed Bouzayan</span>
-    <span class="kxr-tagline">Ce que je fais</span>
-  </div>
-  <div class="kxr-services">
-    <div class="kxr-service">
-      <div class="kxr-name"><h2>Frontend</h2></div>
-      <div class="kxr-images">
-        <!-- PHOTO Frontend 1 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/01.jpg')"></div>
-        <!-- PHOTO Frontend 2 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/02.jpg')"></div>
-        <!-- PHOTO Frontend 3 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/03.jpg')"></div>
-      </div>
-    </div>
-    <div class="kxr-service">
-      <div class="kxr-name"><h2>Backend</h2></div>
-      <div class="kxr-images">
-        <!-- PHOTO Backend 1 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/04.jpg')"></div>
-        <!-- PHOTO Backend 2 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/05.jpg')"></div>
-        <!-- PHOTO Backend 3 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/06.jpg')"></div>
-      </div>
-    </div>
-    <div class="kxr-service">
-      <div class="kxr-name"><h2>Databases</h2></div>
-      <div class="kxr-images">
-        <!-- PHOTO Databases 1 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/01b.jpg')"></div>
-        <!-- PHOTO Databases 2 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/02b.jpg')"></div>
-        <!-- PHOTO Databases 3 — بدّل المسار -->
-        <div class="kxr-img" style="background-image:url('image/work/03b.jpg')"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="home-stats-band" aria-label="Statistiques">
   <div class="home-stats-track" id="homeStatsTrack">
     <div class="home-stats-group" id="homeStatsGroup">
       <div class="home-stats-item">
         <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
-        <p class="home-stats-text"><span class="home-stats-num">86</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Client Retention Rate</span></p>
+        <p class="home-stats-text"><span class="home-stats-num">2+</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Années d'expérience</span></p>
       </div>
       <div class="home-stats-item">
         <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
-        <p class="home-stats-text"><span class="home-stats-num">86</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Satisfied Clients</span></p>
+        <p class="home-stats-text"><span class="home-stats-num">40+</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Projets réalisés</span></p>
       </div>
       <div class="home-stats-item">
         <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
-        <p class="home-stats-text"><span class="home-stats-num">86</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Satisfied Clients</span></p>
+        <p class="home-stats-text"><span class="home-stats-num">15+</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Clients satisfaits</span></p>
       </div>
       <div class="home-stats-item">
         <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
-        <p class="home-stats-text"><span class="home-stats-num">24</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Projects Finished</span></p>
+        <p class="home-stats-text"><span class="home-stats-num">3</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Entreprises collaborées</span></p>
+      </div>
+      <div class="home-stats-item">
+        <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
+        <p class="home-stats-text"><span class="home-stats-num">15+</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Technologies maîtrisées</span></p>
+      </div>
+      <div class="home-stats-item">
+        <span class="home-stats-icon" aria-hidden="true"><img src="image/footer/footer-shape-1.png" alt="" width="24" height="24"></span>
+        <p class="home-stats-text"><span class="home-stats-num">100%</span> <span class="home-stats-slash">/</span> <span class="home-stats-label">Engagement &amp; qualité</span></p>
       </div>
     </div>
   </div>
@@ -1167,6 +1291,88 @@
       <button type="button" class="home-skills-row" data-index="4">
         <span class="home-skills-label">Branding</span>
       </button>
+    </div>
+  </div>
+</section>
+
+<section class="home-work" id="travaux" aria-labelledby="homeWorkTitle">
+  <p class="home-work-kicker"><span aria-hidden="true"></span>(Mon travail)</p>
+  <h2 class="home-work-title" id="homeWorkTitle">Projets sélectionnés</h2>
+  <div class="home-work-grid">
+    <!-- PROJET 1 — بدّل الصورة، العنوان، الكليان، والرابط -->
+    <a class="home-work-card" href="projets.html">
+      <img src="image/work/01.jpg" alt="Atlas Landing">
+      <span class="home-work-meta">
+        <span class="home-work-client">Atlas Studio</span>
+        <span class="home-work-name">Atlas Landing</span>
+      </span>
+    </a>
+    <!-- PROJET 2 — بدّل الصورة، العنوان، الكليان، والرابط -->
+    <a class="home-work-card" href="projets.html">
+      <img src="image/work/02.jpg" alt="Nexa Board">
+      <span class="home-work-meta">
+        <span class="home-work-client">Nexa</span>
+        <span class="home-work-name">Nexa Board</span>
+      </span>
+    </a>
+    <!-- PROJET 3 — بدّل الصورة، العنوان، الكليان، والرابط -->
+    <a class="home-work-card" href="projets.html">
+      <img src="image/work/03.jpg" alt="Orbit Fit">
+      <span class="home-work-meta">
+        <span class="home-work-client">Orbit</span>
+        <span class="home-work-name">Orbit Fit</span>
+      </span>
+    </a>
+    <!-- PROJET 4 — بدّل الصورة، العنوان، الكليان، والرابط -->
+    <a class="home-work-card" href="projets.html">
+      <img src="image/work/04.jpg" alt="Helio CRM">
+      <span class="home-work-meta">
+        <span class="home-work-client">Helio</span>
+        <span class="home-work-name">Helio CRM</span>
+      </span>
+    </a>
+  </div>
+  <a class="home-work-more" href="projets.html">Voir plus →</a>
+</section>
+
+<section class="kxr-root" id="roster" aria-label="Ce que je fais">
+  <div class="kxr-head">
+    <span class="kxr-mark">Mohamed Bouzayan</span>
+    <span class="kxr-tagline">Ce que je fais</span>
+  </div>
+  <div class="kxr-services">
+    <div class="kxr-service">
+      <div class="kxr-name"><h2>Frontend</h2></div>
+      <div class="kxr-images">
+        <!-- PHOTO Frontend 1 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/01.jpg')"></div>
+        <!-- PHOTO Frontend 2 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/02.jpg')"></div>
+        <!-- PHOTO Frontend 3 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/03.jpg')"></div>
+      </div>
+    </div>
+    <div class="kxr-service">
+      <div class="kxr-name"><h2>Backend</h2></div>
+      <div class="kxr-images">
+        <!-- PHOTO Backend 1 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/04.jpg')"></div>
+        <!-- PHOTO Backend 2 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/05.jpg')"></div>
+        <!-- PHOTO Backend 3 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/06.jpg')"></div>
+      </div>
+    </div>
+    <div class="kxr-service">
+      <div class="kxr-name"><h2>Databases</h2></div>
+      <div class="kxr-images">
+        <!-- PHOTO Databases 1 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/01b.jpg')"></div>
+        <!-- PHOTO Databases 2 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/02b.jpg')"></div>
+        <!-- PHOTO Databases 3 — بدّل المسار -->
+        <div class="kxr-img" style="background-image:url('image/work/03b.jpg')"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1266,6 +1472,16 @@
       <div class="home-voices-dots" id="voicesDots"></div>
     </div>
   </div>
+</section>
+
+<section class="home-cta" id="contactCta" aria-labelledby="homeCtaTitle">
+  <p class="home-cta-kicker"><span aria-hidden="true"></span>(Contact)</p>
+  <h2 class="home-cta-title" id="homeCtaTitle">Vous avez un projet ? Travaillons ensemble.</h2>
+  <p class="home-cta-text">Parlez-moi de votre idée : un site, une application ou une boutique. Je vous réponds rapidement.</p>
+  <a class="home-cta-btn" href="contact.html">
+    <span>Contactez-moi</span>
+    <span class="home-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></span>
+  </a>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1475,7 +1691,8 @@
     if (!navbarEl) return;
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 84;
     const statsSection = document.querySelector('.home-stats-band');
-    const lightRects = [statsSection, aboutSection, skillsSection, voicesSection]
+    const workSection = document.getElementById('travaux');
+    const lightRects = [statsSection, aboutSection, skillsSection, workSection, voicesSection]
       .map((el) => el?.getBoundingClientRect())
       .filter(Boolean);
     const inLight = lightRects.some((rect) => isInLightSection(rect, navH));

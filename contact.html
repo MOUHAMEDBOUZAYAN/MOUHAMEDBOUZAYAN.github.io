@@ -1183,6 +1183,13 @@
 
   document.querySelectorAll('[data-smooth-input]').forEach(initSmoothInput);
 
+  const emailFromWork = new URLSearchParams(location.search).get('email');
+  const contactEmail = document.getElementById('email');
+  if (emailFromWork && contactEmail) {
+    contactEmail.value = emailFromWork;
+    contactEmail.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
   /* Phone: chiffres uniquement (+ optionnel au début) */
   const phoneInput = document.getElementById('phone');
   phoneInput.addEventListener('beforeinput', (e) => {

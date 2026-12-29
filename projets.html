@@ -745,89 +745,75 @@
   }
 
   /* ============ TÉMOIGNAGES + CTA ============ */
-  .work-close { background: #0d0d0d; color: #fff; }
+  .work-close { background: #f4f4f2; color: #111; }
   .work-voices {
-    padding: 108px 56px 28px;
-  }
-  .work-voices-kicker,
-  .work-cta-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 16px;
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    padding: 104px 48px 36px;
+    background: #f4f4f2;
   }
   .work-voices-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 36px;
+    max-width: 920px;
+    margin: 0 auto 48px;
+    text-align: center;
   }
-  .work-voices-title,
-  .work-cta-title {
+  .work-voices-title {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 800;
     letter-spacing: -0.05em;
-    line-height: 0.94;
+    line-height: 0.96;
+    font-size: clamp(2.2rem, 4.4vw, 3.7rem);
+    color: #111;
+    text-wrap: balance;
   }
-  .work-voices-title {
-    max-width: 12ch;
-    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  .work-voices-intro {
+    margin: 14px auto 0;
+    max-width: 42ch;
+    color: rgba(17, 17, 17, 0.42);
+    font-size: 1.02rem;
+    line-height: 1.55;
   }
-  .work-voices-controls {
-    display: none;
-    align-items: center;
-    gap: 10px;
-  }
-  .work-voices-arrow {
-    width: 46px;
-    height: 46px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 50%;
-    color: #fff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
-  }
-  .work-voices-arrow:hover { background: var(--accent); border-color: var(--accent); }
-  .work-voices-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .work-voices-viewport { overflow: hidden; }
-  .work-voices-track {
+  .work-voices-wall {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
+    max-width: 1120px;
+    margin: 0 auto;
+    height: min(74vh, 700px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 86%, transparent 100%);
   }
-  .work-voice {
-    min-height: 292px;
+  .work-voices-col {
+    overflow: hidden;
+    min-width: 0;
+  }
+  .work-voices-track {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 28px;
-    padding: 28px 26px 24px;
-    background: #161616;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: workVoicesUp 34s linear infinite;
+    will-change: transform;
   }
-  .work-voice-mark {
-    display: block;
-    margin-bottom: 14px;
-    color: var(--accent);
-    font-family: 'Instrument Serif', serif;
-    font-size: 2.4rem;
-    line-height: 0.7;
+  .work-voices-col:nth-child(1) .work-voices-track { animation-delay: -10s; }
+  .work-voices-col:nth-child(2) .work-voices-track { animation-duration: 46s; animation-delay: -20s; }
+  .work-voices-col:nth-child(3) .work-voices-track { animation-duration: 38s; animation-delay: -6s; }
+  .work-voices-col:hover .work-voices-track { animation-play-state: paused; }
+  .work-voices-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+  .work-voice {
+    padding: 24px 24px 20px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
   }
   .work-voice blockquote {
-    margin: 0;
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(1.35rem, 1.7vw, 1.7rem);
-    line-height: 1.22;
-    color: #fff;
+    margin: 0 0 20px;
+    color: rgba(55, 65, 81, 0.78);
+    font-size: 1rem;
+    line-height: 1.55;
   }
   .work-voice-person {
     display: flex;
@@ -835,117 +821,199 @@
     gap: 12px;
   }
   .work-voice-person img {
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     object-fit: cover;
-    background: #2a2a2a;
-    flex: 0 0 52px;
+    background: #eceae6;
+    flex: 0 0 42px;
   }
   .work-voice-name {
     display: block;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    color: #111;
   }
   .work-voice-role {
     display: block;
     margin-top: 2px;
-    color: rgba(255, 255, 255, 0.52);
+    color: rgba(17, 17, 17, 0.46);
     font-size: 0.78rem;
   }
-  .work-voices-dots {
-    display: none;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 18px;
+  @keyframes workVoicesUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
   }
-  .work-voices-dots button {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.28);
-  }
-  .work-voices-dots button.is-active { background: var(--accent); }
 
   .work-cta {
-    padding: 72px 56px 108px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+    background: #0d0d0d;
+    color: #fff;
+    padding: 34px 0 0;
   }
+  .work-cta-ticker {
+    position: relative;
+    z-index: 2;
+    width: 112%;
+    margin-left: -6%;
+    overflow: hidden;
+    background: #f3f3f1;
+    color: #1a1a1a;
+    transform: rotate(-2.4deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+  .work-cta-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: workCtaTicker 26s linear infinite;
+  }
+  .work-cta-ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 13px 14px;
+    white-space: nowrap;
+  }
+  .work-cta-ticker-group span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.03em;
+  }
+  .work-cta-ticker-group i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    flex: 0 0 8px;
+  }
+  @keyframes workCtaTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .work-cta-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    align-items: end;
+    gap: 20px;
+    min-height: 560px;
+    padding: 42px 56px 0;
+  }
+  .work-cta-copy { padding-bottom: 56px; }
   .work-cta-title {
-    max-width: 12ch;
-    font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+    margin: 0;
+    max-width: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.96;
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
   }
   .work-cta-text {
-    max-width: 38ch;
+    max-width: 36ch;
     margin-top: 18px;
     color: rgba(255, 255, 255, 0.62);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     line-height: 1.6;
   }
-  .work-cta-btn {
-    display: inline-flex;
+  .work-cta-form {
+    display: flex;
     align-items: center;
-    gap: 16px;
-    margin-top: 34px;
-    padding: 8px 8px 8px 26px;
+    gap: 8px;
+    width: min(100%, 460px);
+    margin-top: 28px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .work-cta-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+  }
+  .work-cta-form input::placeholder { color: rgba(255, 255, 255, 0.42); }
+  .work-cta-form input:focus { outline: none; }
+  .work-cta-form button {
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 22px;
     border-radius: 999px;
     background: var(--accent);
     color: #fff;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     letter-spacing: -0.02em;
-    transition: transform 0.35s var(--ease), background 0.3s var(--ease);
+    transition: transform 0.3s var(--ease), background 0.3s var(--ease);
   }
-  .work-cta-btn:hover { transform: translateY(-2px); background: #ff5248; }
-  .work-cta-btn-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: #111;
-    transition: transform 0.35s var(--ease);
+  .work-cta-form button:hover { transform: translateY(-1px); background: #ff5248; }
+  .work-cta-photo {
+    display: block;
+    width: min(100%, 680px);
+    height: auto;
+    justify-self: end;
+    object-fit: contain;
+    object-position: bottom right;
+    pointer-events: none;
   }
-  .work-cta-btn:hover .work-cta-btn-icon { transform: rotate(-8deg); }
-  .work-cta-btn-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 900px) {
-    .work-voices { padding: 72px 16px 18px; }
-    .work-voices-head {
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 24px;
-    }
-    .work-voices-title {
-      max-width: none;
-      font-size: clamp(2.15rem, 10vw, 2.9rem);
-    }
-    .work-voices-controls { align-self: flex-end; }
-    .work-voices-controls { display: inline-flex; }
-    .work-voices-viewport {
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .work-voices-viewport::-webkit-scrollbar { display: none; }
-    .work-voices-track {
-      display: flex;
+    .work-voices { padding: 88px 16px 20px; }
+    .work-voices-title { font-size: clamp(1.9rem, 8vw, 2.35rem); }
+    .work-voices-wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      height: min(68vh, 620px);
       gap: 12px;
     }
-    .work-voice {
-      flex: 0 0 100%;
-      min-height: 260px;
-      scroll-snap-align: start;
-      padding: 24px 20px 20px;
+    .work-cta { padding-top: 22px; }
+    .work-cta-inner {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding: 36px 16px 0;
     }
-    .work-voices-dots { display: flex; }
-    .work-cta { padding: 48px 16px 72px; }
-    .work-cta-title { font-size: clamp(2.3rem, 12vw, 3.4rem); }
-    .work-cta-btn { width: 100%; justify-content: space-between; }
+    .work-cta-copy { padding-bottom: 8px; }
+    .work-cta-title { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+    .work-cta-form { width: 100%; }
+    .work-cta-photo {
+      width: min(100%, 460px);
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .work-voices-wall {
+      grid-template-columns: 1fr;
+      height: min(64vh, 560px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .work-cta-form {
+      flex-direction: column;
+      align-items: stretch;
+      border-radius: 24px;
+      padding: 8px;
+    }
+    .work-cta-form button { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-voices-track { animation: none; }
+    .work-cta-ticker-track { animation: none; }
+    .work-voices-wall {
+      height: auto !important;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .work-voices-group[aria-hidden="true"] { display: none; }
   }
 
   /* ============ FOOTER ============ */
@@ -1323,75 +1391,205 @@
 
   <div class="work-close" id="workClose">
     <section class="work-voices" id="temoignages" aria-labelledby="workVoicesTitle">
-      <p class="work-voices-kicker">(Témoignages)</p>
       <div class="work-voices-head">
         <h2 class="work-voices-title" id="workVoicesTitle">Ce que disent mes clients</h2>
-        <div class="work-voices-controls">
-          <button type="button" class="work-voices-arrow" data-voice-step="-1" aria-label="Témoignage précédent">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </button>
-          <button type="button" class="work-voices-arrow" data-voice-step="1" aria-label="Témoignage suivant">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+        <p class="work-voices-intro">Des retours simples, après un site, une app ou une boutique livrés avec soin.</p>
+      </div>
+      <div class="work-voices-wall">
+        <div class="work-voices-col">
+          <div class="work-voices-track">
+            <div class="work-voices-group">
+              <!-- TÉMOIGNAGE 1 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>Un travail clair, rapide, et un site qui nous ressemble vraiment.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-1.jpg" alt="Sara El Amrani">
+                  <div><span class="work-voice-name">Sara El Amrani</span><span class="work-voice-role">Fondatrice, Atlas Studio</span></div>
+                </div>
+              </article>
+              <!-- TÉMOIGNAGE 2 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>Le support était précis. Chaque question a reçu une réponse claire, sans tourner autour.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-2.jpg" alt="Bilal Ahmed">
+                  <div><span class="work-voice-name">Bilal Ahmed</span><span class="work-voice-role">IT Manager</span></div>
+                </div>
+              </article>
+              <!-- TÉMOIGNAGE 3 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>La mise en ligne a été fluide. Toute l’équipe a gagné en confort dès le premier jour.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-3.jpg" alt="Saman Malik">
+                  <div><span class="work-voice-name">Saman Malik</span><span class="work-voice-role">Customer Support</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="work-voices-group" aria-hidden="true">
+              <article class="work-voice">
+                <blockquote>Un travail clair, rapide, et un site qui nous ressemble vraiment.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-1.jpg" alt="">
+                  <div><span class="work-voice-name">Sara El Amrani</span><span class="work-voice-role">Fondatrice, Atlas Studio</span></div>
+                </div>
+              </article>
+              <article class="work-voice">
+                <blockquote>Le support était précis. Chaque question a reçu une réponse claire, sans tourner autour.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-2.jpg" alt="">
+                  <div><span class="work-voice-name">Bilal Ahmed</span><span class="work-voice-role">IT Manager</span></div>
+                </div>
+              </article>
+              <article class="work-voice">
+                <blockquote>La mise en ligne a été fluide. Toute l’équipe a gagné en confort dès le premier jour.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-3.jpg" alt="">
+                  <div><span class="work-voice-name">Saman Malik</span><span class="work-voice-role">Customer Support</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="work-voices-col">
+          <div class="work-voices-track">
+            <div class="work-voices-group">
+              <!-- TÉMOIGNAGE 4 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>L’interface est propre, et vraiment intuitive dès la première visite.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-2.jpg" alt="Omar Raza">
+                  <div><span class="work-voice-name">Omar Raza</span><span class="work-voice-role">CEO, Nexa</span></div>
+                </div>
+              </article>
+              <!-- TÉMOIGNAGE 5 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>Les fonctions sont exactement ce qu’il nous fallait — rien de trop, tout est utile.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-1.jpg" alt="Zainab Hussain">
+                  <div><span class="work-voice-name">Zainab Hussain</span><span class="work-voice-role">Project Manager</span></div>
+                </div>
+              </article>
+              <!-- TÉMOIGNAGE 6 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>Fiable, rapide, et très soigné. C’est devenu une partie de notre quotidien.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-3.jpg" alt="Aliza Khan">
+                  <div><span class="work-voice-name">Aliza Khan</span><span class="work-voice-role">Business Analyst</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="work-voices-group" aria-hidden="true">
+              <article class="work-voice">
+                <blockquote>L’interface est propre, et vraiment intuitive dès la première visite.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-2.jpg" alt="">
+                  <div><span class="work-voice-name">Omar Raza</span><span class="work-voice-role">CEO, Nexa</span></div>
+                </div>
+              </article>
+              <article class="work-voice">
+                <blockquote>Les fonctions sont exactement ce qu’il nous fallait — rien de trop, tout est utile.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-1.jpg" alt="">
+                  <div><span class="work-voice-name">Zainab Hussain</span><span class="work-voice-role">Project Manager</span></div>
+                </div>
+              </article>
+              <article class="work-voice">
+                <blockquote>Fiable, rapide, et très soigné. C’est devenu une partie de notre quotidien.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-3.jpg" alt="">
+                  <div><span class="work-voice-name">Aliza Khan</span><span class="work-voice-role">Business Analyst</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="work-voices-col">
+          <div class="work-voices-track">
+            <div class="work-voices-group">
+              <!-- TÉMOIGNAGE 7 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>Ils ont compris nos objectifs et livré au-delà de ce qu’on attendait.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-3.jpg" alt="Sana Sheikh">
+                  <div><span class="work-voice-name">Sana Sheikh</span><span class="work-voice-role">Sales Manager</span></div>
+                </div>
+              </article>
+              <!-- TÉMOIGNAGE 8 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>Un vrai changement. On ne reviendrait pas à notre ancienne façon de travailler.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-1.jpg" alt="Hassan Ali">
+                  <div><span class="work-voice-name">Hassan Ali</span><span class="work-voice-role">E-commerce Manager</span></div>
+                </div>
+              </article>
+              <!-- TÉMOIGNAGE 9 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+              <article class="work-voice">
+                <blockquote>La boutique est fluide sur mobile, et les commandes ont suivi dès le premier mois.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-2.jpg" alt="Lina Haddad">
+                  <div><span class="work-voice-name">Lina Haddad</span><span class="work-voice-role">CEO, Maison Lina</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="work-voices-group" aria-hidden="true">
+              <article class="work-voice">
+                <blockquote>Ils ont compris nos objectifs et livré au-delà de ce qu’on attendait.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-3.jpg" alt="">
+                  <div><span class="work-voice-name">Sana Sheikh</span><span class="work-voice-role">Sales Manager</span></div>
+                </div>
+              </article>
+              <article class="work-voice">
+                <blockquote>Un vrai changement. On ne reviendrait pas à notre ancienne façon de travailler.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-1.jpg" alt="">
+                  <div><span class="work-voice-name">Hassan Ali</span><span class="work-voice-role">E-commerce Manager</span></div>
+                </div>
+              </article>
+              <article class="work-voice">
+                <blockquote>La boutique est fluide sur mobile, et les commandes ont suivi dès le premier mois.</blockquote>
+                <div class="work-voice-person">
+                  <img src="image/testimonials/story-2.jpg" alt="">
+                  <div><span class="work-voice-name">Lina Haddad</span><span class="work-voice-role">CEO, Maison Lina</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="work-voices-viewport" id="workVoicesViewport">
-        <div class="work-voices-track">
-          <!-- TÉMOIGNAGE 1 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
-          <article class="work-voice">
-            <div>
-              <span class="work-voice-mark" aria-hidden="true">“</span>
-              <blockquote>Un travail clair, rapide, et un site qui nous ressemble vraiment.</blockquote>
-            </div>
-            <div class="work-voice-person">
-              <img src="image/testimonials/story-1.jpg" alt="Sara El Amrani">
-              <div>
-                <span class="work-voice-name">Sara El Amrani</span>
-                <span class="work-voice-role">Fondatrice, Atlas Studio</span>
-              </div>
-            </div>
-          </article>
-          <!-- TÉMOIGNAGE 2 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
-          <article class="work-voice">
-            <div>
-              <span class="work-voice-mark" aria-hidden="true">“</span>
-              <blockquote>Il a compris le produit dès le premier échange et livré un outil simple à utiliser.</blockquote>
-            </div>
-            <div class="work-voice-person">
-              <img src="image/testimonials/story-2.jpg" alt="Yanis Morel">
-              <div>
-                <span class="work-voice-name">Yanis Morel</span>
-                <span class="work-voice-role">Product Lead, Nexa</span>
-              </div>
-            </div>
-          </article>
-          <!-- TÉMOIGNAGE 3 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
-          <article class="work-voice">
-            <div>
-              <span class="work-voice-mark" aria-hidden="true">“</span>
-              <blockquote>La boutique est fluide sur mobile, et les commandes ont suivi dès le premier mois.</blockquote>
-            </div>
-            <div class="work-voice-person">
-              <img src="image/testimonials/story-3.jpg" alt="Lina Haddad">
-              <div>
-                <span class="work-voice-name">Lina Haddad</span>
-                <span class="work-voice-role">CEO, Maison Lina</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="work-voices-dots" id="workVoicesDots" aria-label="Choisir un témoignage"></div>
     </section>
 
     <section class="work-cta" aria-labelledby="workCtaTitle">
-      <p class="work-cta-kicker">(Contact)</p>
-      <h2 class="work-cta-title" id="workCtaTitle">Vous avez un projet en tête ?</h2>
-      <p class="work-cta-text">Parlez-moi de votre idée : un site, une application ou une boutique. Je vous réponds rapidement.</p>
-      <a class="work-cta-btn" href="contact.html">
-        <span>Contactez-moi</span>
-        <span class="work-cta-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></span>
-      </a>
+      <div class="work-cta-ticker" aria-hidden="true">
+        <div class="work-cta-ticker-track">
+          <div class="work-cta-ticker-group">
+            <span>Sites web</span><i></i>
+            <span>Applications</span><i></i>
+            <span>Dashboards</span><i></i>
+            <span>Boutiques</span><i></i>
+            <span>Landing pages</span><i></i>
+            <span>UI Design</span><i></i>
+          </div>
+          <div class="work-cta-ticker-group">
+            <span>Sites web</span><i></i>
+            <span>Applications</span><i></i>
+            <span>Dashboards</span><i></i>
+            <span>Boutiques</span><i></i>
+            <span>Landing pages</span><i></i>
+            <span>UI Design</span><i></i>
+          </div>
+        </div>
+      </div>
+      <div class="work-cta-inner">
+        <div class="work-cta-copy">
+          <h2 class="work-cta-title" id="workCtaTitle">Vous avez un projet<br>en tête&nbsp;?</h2>
+          <p class="work-cta-text">Parlez-moi de votre idée : un site, une application ou une boutique. Je vous réponds rapidement.</p>
+          <form class="work-cta-form" action="contact.html" method="get">
+            <input type="email" name="email" placeholder="Votre email" aria-label="Votre email" autocomplete="email" required>
+            <button type="submit">Contactez-moi</button>
+          </form>
+        </div>
+        <img class="work-cta-photo" src="image/work/cta-portrait.png" alt="Mohamed Bouzayan">
+      </div>
     </section>
   </div>
 </main>
@@ -1786,58 +1984,79 @@
   gsap.ticker.add(syncWordmarkLayout);
   setTimeout(() => gsap.ticker.remove(syncWordmarkLayout), 2500);
 
-  const workClose = document.getElementById('workClose');
+  const voicesWall = document.querySelector('.work-voices-wall');
+  if (voicesWall) {
+    const sourceCards = [...voicesWall.querySelectorAll('.work-voices-group:not([aria-hidden]) .work-voice')].map((card) => card.cloneNode(true));
+    function voicesColumnCount() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 900) return 2;
+      return 3;
+    }
+    function fitVoicesWall() {
+      const groups = [...voicesWall.querySelectorAll('.work-voices-group:not([aria-hidden])')];
+      if (!groups.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const minGroup = Math.min(...groups.map((group) => group.offsetHeight));
+      const cap = window.innerWidth <= 640
+        ? Math.min(window.innerHeight * 0.64, 560)
+        : window.innerWidth <= 900
+          ? Math.min(window.innerHeight * 0.68, 620)
+          : Math.min(window.innerHeight * 0.72, 680);
+      const fitted = minGroup > cap + 40 ? cap : Math.max(320, minGroup - 18);
+      voicesWall.style.height = Math.round(Math.min(cap, fitted)) + 'px';
+    }
+    function renderVoicesWall() {
+      const count = voicesColumnCount();
+      if (!sourceCards.length) return;
+      if (voicesWall.dataset.cols !== String(count)) {
+        voicesWall.dataset.cols = String(count);
+        voicesWall.style.gridTemplateColumns = 'repeat(' + count + ', minmax(0, 1fr))';
+        voicesWall.replaceChildren();
+        const buckets = Array.from({ length: count }, () => []);
+        sourceCards.forEach((card, index) => {
+          const col = count === 3 ? Math.floor(index / 3) : index % count;
+          buckets[col].push(card);
+        });
+        buckets.forEach((bucket) => {
+          const col = document.createElement('div');
+          col.className = 'work-voices-col';
+          const track = document.createElement('div');
+          track.className = 'work-voices-track';
+          [false, true].forEach((hidden) => {
+            const group = document.createElement('div');
+            group.className = 'work-voices-group';
+            if (hidden) group.setAttribute('aria-hidden', 'true');
+            bucket.forEach((card) => {
+              const clone = card.cloneNode(true);
+              if (hidden) clone.querySelectorAll('img').forEach((img) => img.setAttribute('alt', ''));
+              group.appendChild(clone);
+            });
+            track.appendChild(group);
+          });
+          col.appendChild(track);
+          voicesWall.appendChild(col);
+        });
+      }
+      fitVoicesWall();
+    }
+    renderVoicesWall();
+    window.addEventListener('resize', renderVoicesWall);
+    window.addEventListener('load', fitVoicesWall);
+  }
+
+  const workCta = document.querySelector('.work-cta');
   const navbar = document.getElementById('navbar');
   function syncNavbarTone() {
-    if (!workClose || !navbar) return;
-    navbar.classList.toggle('is-on-dark', workClose.getBoundingClientRect().top < navbar.getBoundingClientRect().bottom);
+    if (!workCta || !navbar) return;
+    const navBottom = navbar.getBoundingClientRect().bottom;
+    const cta = workCta.getBoundingClientRect();
+    const footer = document.getElementById('siteFooter');
+    const overCta = cta.top < navBottom && cta.bottom > 0;
+    const overFooter = footer && footer.getBoundingClientRect().top < navBottom;
+    navbar.classList.toggle('is-on-dark', overCta || overFooter);
   }
   window.addEventListener('scroll', syncNavbarTone, { passive: true });
   window.addEventListener('resize', syncNavbarTone);
   syncNavbarTone();
-
-  const voicesViewport = document.getElementById('workVoicesViewport');
-  const voicesDots = document.getElementById('workVoicesDots');
-  if (voicesViewport && voicesDots) {
-    const voiceCards = [...voicesViewport.querySelectorAll('.work-voice')];
-    voiceCards.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', 'Témoignage ' + (i + 1));
-      dot.addEventListener('click', () => goVoice(i));
-      voicesDots.appendChild(dot);
-    });
-    const voiceDotButtons = [...voicesDots.querySelectorAll('button')];
-    function voiceOffset(index) {
-      const card = voiceCards[index];
-      return card ? card.offsetLeft - voiceCards[0].offsetLeft : 0;
-    }
-    function voiceIndex() {
-      let best = 0;
-      let bestDist = Infinity;
-      voiceCards.forEach((_, i) => {
-        const dist = Math.abs(voicesViewport.scrollLeft - voiceOffset(i));
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = i;
-        }
-      });
-      return best;
-    }
-    function syncVoiceDots() {
-      const current = voiceIndex();
-      voiceDotButtons.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
-    }
-    function goVoice(index) {
-      const next = Math.max(0, Math.min(voiceCards.length - 1, index));
-      voicesViewport.scrollTo({ left: voiceOffset(next), behavior: 'smooth' });
-    }
-    document.querySelectorAll('[data-voice-step]').forEach((btn) => {
-      btn.addEventListener('click', () => goVoice(voiceIndex() + Number(btn.dataset.voiceStep)));
-    });
-    voicesViewport.addEventListener('scroll', syncVoiceDots, { passive: true });
-    syncVoiceDots();
-  }
 
   gsap.from('.navbar', {
     yPercent: -100,
