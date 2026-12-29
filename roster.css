@@ -1,0 +1,177 @@
+/* Roster Reveal — scoped to .kxr-root so it does not restyle the homepage. */
+.kxr-root {
+  --kxr-bg: #1a1613;
+  --kxr-terra: #c75a35;
+  --kxr-cream: #f1e9d8;
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background: var(--kxr-bg);
+  color: var(--kxr-cream);
+  overflow: hidden;
+  font-family: "Anton", system-ui, sans-serif;
+  isolation: isolate;
+}
+
+.kxr-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% -10%, rgba(199, 90, 53, 0.14), transparent 58%);
+}
+
+.kxr-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(var(--nav-h, 84px) + 0.7rem) clamp(1.2rem, 4vw, 2.6rem) 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.kxr-mark {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.kxr-tagline {
+  font-family: "Instrument Serif", serif;
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.kxr-services {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--nav-h, 84px) + 2.4rem) 1.2rem 2.2rem;
+  --row: min(10rem, 22vw, calc((100svh - var(--nav-h, 84px) - 7rem) / 5));
+}
+
+.kxr-service {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  height: var(--row);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  cursor: pointer;
+  will-change: height;
+}
+
+.kxr-name h2 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  text-transform: uppercase;
+  font-family: "Anton", sans-serif;
+  font-size: var(--row);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--kxr-terra);
+  background: var(--kxr-bg);
+  white-space: nowrap;
+}
+
+.kxr-images {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--row) * 2.5);
+  height: calc(var(--row) * 2);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.kxr-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--row) * 1.5);
+  height: var(--row);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transform: translate(-50%, 50%) translateY(calc(var(--sh, 50) * 1%)) rotate(var(--rot, 0deg));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+
+.kxr-img:nth-child(1) {
+  --rot: -5deg;
+  transform-origin: bottom left;
+  margin-top: calc(var(--row) * -0.15);
+}
+
+.kxr-img:nth-child(2) {
+  --rot: 2.5deg;
+  transform-origin: bottom right;
+  margin-top: calc(var(--row) * -0.15);
+}
+
+.kxr-img:nth-child(3) { --rot: 0deg; }
+
+.kxr-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.kxr-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: "Instrument Serif", serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #f1e9d8;
+  background: #1a1613;
+  border: 1px solid #f1e9d8;
+  border-radius: 4rem;
+  padding: 0.45rem 1.3rem;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+@media (max-width: 999px) {
+  .kxr-tag { font-size: 0.8rem; padding: 0.25rem 0.8rem; }
+}
+
+@media (max-width: 700px) {
+  .kxr-head { padding-left: 1rem; padding-right: 1rem; }
+  .kxr-mark { font-size: 0.92rem; }
+  .kxr-tagline { font-size: 0.92rem; }
+  .kxr-services {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+    --row: min(4.4rem, 16vw, calc((100svh - var(--nav-h, 84px) - 7rem) / 5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kxr-service { cursor: default; }
+  .kxr-img { transition: none; }
+}

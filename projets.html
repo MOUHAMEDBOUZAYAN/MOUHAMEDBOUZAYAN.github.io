@@ -128,6 +128,10 @@
   .navbar .nav-name span { color: var(--accent); }
   .navbar .nav-toggle-icon span { background: #111; }
   .navbar .nav-toggle:hover .nav-toggle-icon span { background: var(--accent); }
+  .navbar.is-on-dark .nav-name,
+  .navbar.is-on-dark .nav-toggle-label { color: #fff; }
+  .navbar.is-on-dark .nav-toggle-icon span { background: #fff; }
+  .navbar.is-on-dark .nav-toggle:hover .nav-toggle-icon span { background: var(--accent); }
 
   /* ============ MENU OVERLAY ============ */
   .menu-overlay { position: fixed; inset: 0; z-index: 300; display: flex; pointer-events: none; visibility: hidden; background: transparent; }
@@ -740,6 +744,210 @@
     .work.is-grid .work-rail-plus { display: none; }
   }
 
+  /* ============ TÉMOIGNAGES + CTA ============ */
+  .work-close { background: #0d0d0d; color: #fff; }
+  .work-voices {
+    padding: 108px 56px 28px;
+  }
+  .work-voices-kicker,
+  .work-cta-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .work-voices-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .work-voices-title,
+  .work-cta-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.94;
+  }
+  .work-voices-title {
+    max-width: 12ch;
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  }
+  .work-voices-controls {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .work-voices-arrow {
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .work-voices-arrow:hover { background: var(--accent); border-color: var(--accent); }
+  .work-voices-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .work-voices-viewport { overflow: hidden; }
+  .work-voices-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .work-voice {
+    min-height: 292px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 28px 26px 24px;
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .work-voice-mark {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.4rem;
+    line-height: 0.7;
+  }
+  .work-voice blockquote {
+    margin: 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.35rem, 1.7vw, 1.7rem);
+    line-height: 1.22;
+    color: #fff;
+  }
+  .work-voice-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .work-voice-person img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #2a2a2a;
+    flex: 0 0 52px;
+  }
+  .work-voice-name {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .work-voice-role {
+    display: block;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 0.78rem;
+  }
+  .work-voices-dots {
+    display: none;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .work-voices-dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+  }
+  .work-voices-dots button.is-active { background: var(--accent); }
+
+  .work-cta {
+    padding: 72px 56px 108px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .work-cta-title {
+    max-width: 12ch;
+    font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  }
+  .work-cta-text {
+    max-width: 38ch;
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .work-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 34px;
+    padding: 8px 8px 8px 26px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    transition: transform 0.35s var(--ease), background 0.3s var(--ease);
+  }
+  .work-cta-btn:hover { transform: translateY(-2px); background: #ff5248; }
+  .work-cta-btn-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #111;
+    transition: transform 0.35s var(--ease);
+  }
+  .work-cta-btn:hover .work-cta-btn-icon { transform: rotate(-8deg); }
+  .work-cta-btn-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 900px) {
+    .work-voices { padding: 72px 16px 18px; }
+    .work-voices-head {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .work-voices-title {
+      max-width: none;
+      font-size: clamp(2.15rem, 10vw, 2.9rem);
+    }
+    .work-voices-controls { align-self: flex-end; }
+    .work-voices-controls { display: inline-flex; }
+    .work-voices-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .work-voices-viewport::-webkit-scrollbar { display: none; }
+    .work-voices-track {
+      display: flex;
+      gap: 12px;
+    }
+    .work-voice {
+      flex: 0 0 100%;
+      min-height: 260px;
+      scroll-snap-align: start;
+      padding: 24px 20px 20px;
+    }
+    .work-voices-dots { display: flex; }
+    .work-cta { padding: 48px 16px 72px; }
+    .work-cta-title { font-size: clamp(2.3rem, 12vw, 3.4rem); }
+    .work-cta-btn { width: 100%; justify-content: space-between; }
+  }
+
   /* ============ FOOTER ============ */
   .footer {
     position: relative;
@@ -1112,6 +1320,80 @@
     <!-- PROJET 6 — data-image: الصورة | data-image-hover: الصورة الثانية عند hover | data-title: العنوان | data-client: الكليان | data-href: الرابط | data-category: landing -->
     <article data-category="landing" data-client="Nova" data-title="Nova Launch" data-image="image/work/06.jpg" data-image-hover="image/work/06b.jpg" data-href="#"></article>
   </template>
+
+  <div class="work-close" id="workClose">
+    <section class="work-voices" id="temoignages" aria-labelledby="workVoicesTitle">
+      <p class="work-voices-kicker">(Témoignages)</p>
+      <div class="work-voices-head">
+        <h2 class="work-voices-title" id="workVoicesTitle">Ce que disent mes clients</h2>
+        <div class="work-voices-controls">
+          <button type="button" class="work-voices-arrow" data-voice-step="-1" aria-label="Témoignage précédent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="work-voices-arrow" data-voice-step="1" aria-label="Témoignage suivant">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="work-voices-viewport" id="workVoicesViewport">
+        <div class="work-voices-track">
+          <!-- TÉMOIGNAGE 1 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+          <article class="work-voice">
+            <div>
+              <span class="work-voice-mark" aria-hidden="true">“</span>
+              <blockquote>Un travail clair, rapide, et un site qui nous ressemble vraiment.</blockquote>
+            </div>
+            <div class="work-voice-person">
+              <img src="image/testimonials/story-1.jpg" alt="Sara El Amrani">
+              <div>
+                <span class="work-voice-name">Sara El Amrani</span>
+                <span class="work-voice-role">Fondatrice, Atlas Studio</span>
+              </div>
+            </div>
+          </article>
+          <!-- TÉMOIGNAGE 2 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+          <article class="work-voice">
+            <div>
+              <span class="work-voice-mark" aria-hidden="true">“</span>
+              <blockquote>Il a compris le produit dès le premier échange et livré un outil simple à utiliser.</blockquote>
+            </div>
+            <div class="work-voice-person">
+              <img src="image/testimonials/story-2.jpg" alt="Yanis Morel">
+              <div>
+                <span class="work-voice-name">Yanis Morel</span>
+                <span class="work-voice-role">Product Lead, Nexa</span>
+              </div>
+            </div>
+          </article>
+          <!-- TÉMOIGNAGE 3 — بدّل: الجملة، الاسم، المنصب/الشركة، صورة الأفاتار -->
+          <article class="work-voice">
+            <div>
+              <span class="work-voice-mark" aria-hidden="true">“</span>
+              <blockquote>La boutique est fluide sur mobile, et les commandes ont suivi dès le premier mois.</blockquote>
+            </div>
+            <div class="work-voice-person">
+              <img src="image/testimonials/story-3.jpg" alt="Lina Haddad">
+              <div>
+                <span class="work-voice-name">Lina Haddad</span>
+                <span class="work-voice-role">CEO, Maison Lina</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="work-voices-dots" id="workVoicesDots" aria-label="Choisir un témoignage"></div>
+    </section>
+
+    <section class="work-cta" aria-labelledby="workCtaTitle">
+      <p class="work-cta-kicker">(Contact)</p>
+      <h2 class="work-cta-title" id="workCtaTitle">Vous avez un projet en tête ?</h2>
+      <p class="work-cta-text">Parlez-moi de votre idée : un site, une application ou une boutique. Je vous réponds rapidement.</p>
+      <a class="work-cta-btn" href="contact.html">
+        <span>Contactez-moi</span>
+        <span class="work-cta-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg></span>
+      </a>
+    </section>
+  </div>
 </main>
 
 
@@ -1503,6 +1785,59 @@
   siteFooterTl.eventCallback('onComplete', syncWordmarkLayout);
   gsap.ticker.add(syncWordmarkLayout);
   setTimeout(() => gsap.ticker.remove(syncWordmarkLayout), 2500);
+
+  const workClose = document.getElementById('workClose');
+  const navbar = document.getElementById('navbar');
+  function syncNavbarTone() {
+    if (!workClose || !navbar) return;
+    navbar.classList.toggle('is-on-dark', workClose.getBoundingClientRect().top < navbar.getBoundingClientRect().bottom);
+  }
+  window.addEventListener('scroll', syncNavbarTone, { passive: true });
+  window.addEventListener('resize', syncNavbarTone);
+  syncNavbarTone();
+
+  const voicesViewport = document.getElementById('workVoicesViewport');
+  const voicesDots = document.getElementById('workVoicesDots');
+  if (voicesViewport && voicesDots) {
+    const voiceCards = [...voicesViewport.querySelectorAll('.work-voice')];
+    voiceCards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Témoignage ' + (i + 1));
+      dot.addEventListener('click', () => goVoice(i));
+      voicesDots.appendChild(dot);
+    });
+    const voiceDotButtons = [...voicesDots.querySelectorAll('button')];
+    function voiceOffset(index) {
+      const card = voiceCards[index];
+      return card ? card.offsetLeft - voiceCards[0].offsetLeft : 0;
+    }
+    function voiceIndex() {
+      let best = 0;
+      let bestDist = Infinity;
+      voiceCards.forEach((_, i) => {
+        const dist = Math.abs(voicesViewport.scrollLeft - voiceOffset(i));
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      return best;
+    }
+    function syncVoiceDots() {
+      const current = voiceIndex();
+      voiceDotButtons.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+    }
+    function goVoice(index) {
+      const next = Math.max(0, Math.min(voiceCards.length - 1, index));
+      voicesViewport.scrollTo({ left: voiceOffset(next), behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-voice-step]').forEach((btn) => {
+      btn.addEventListener('click', () => goVoice(voiceIndex() + Number(btn.dataset.voiceStep)));
+    });
+    voicesViewport.addEventListener('scroll', syncVoiceDots, { passive: true });
+    syncVoiceDots();
+  }
 
   gsap.from('.navbar', {
     yPercent: -100,
