@@ -850,44 +850,63 @@
     overflow: hidden;
     background: #0d0d0d;
     color: #fff;
-    padding: 34px 0 0;
+    padding: 36px 0 0;
+  }
+  .work-cta-ribbons {
+    position: relative;
+    height: 248px;
+    margin-bottom: 4px;
   }
   .work-cta-ticker {
-    position: relative;
-    z-index: 2;
-    width: 112%;
-    margin-left: -6%;
+    position: absolute;
+    left: -10%;
+    width: 120%;
     overflow: hidden;
-    background: #f3f3f1;
-    color: #1a1a1a;
-    transform: rotate(-2.4deg);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+  .work-cta-ticker-front {
+    top: 58px;
+    z-index: 2;
+    background: #050505;
+    color: #fff;
+    transform: rotate(-7deg);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+  .work-cta-ticker-back {
+    top: 96px;
+    z-index: 1;
+    background: #d7f56d;
+    color: #111;
+    transform: rotate(7deg);
   }
   .work-cta-ticker-track {
     display: flex;
     width: max-content;
-    animation: workCtaTicker 26s linear infinite;
+    animation: workCtaTicker 28s linear infinite;
+  }
+  .work-cta-ticker-back .work-cta-ticker-track {
+    animation-duration: 32s;
+    animation-direction: reverse;
   }
   .work-cta-ticker-group {
     display: flex;
     align-items: center;
-    gap: 28px;
-    padding: 13px 14px;
+    gap: 26px;
+    padding: 14px 16px;
     white-space: nowrap;
   }
   .work-cta-ticker-group span {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.98rem;
-    letter-spacing: -0.03em;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .work-cta-ticker-group i {
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    background: var(--accent);
-    transform: rotate(45deg);
-    flex: 0 0 8px;
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
   }
   @keyframes workCtaTicker {
     from { transform: translateX(0); }
@@ -896,12 +915,16 @@
   .work-cta-inner {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-    align-items: end;
+    align-items: stretch;
     gap: 20px;
-    min-height: 560px;
-    padding: 42px 56px 0;
+    min-height: 520px;
+    padding: 18px 56px 0;
   }
-  .work-cta-copy { padding-bottom: 56px; }
+  .work-cta-copy {
+    align-self: start;
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
   .work-cta-title {
     margin: 0;
     max-width: none;
@@ -961,6 +984,7 @@
     height: auto;
     justify-self: end;
     object-fit: contain;
+    align-self: end;
     object-position: bottom right;
     pointer-events: none;
   }
@@ -973,7 +997,13 @@
       height: min(68vh, 620px);
       gap: 12px;
     }
-    .work-cta { padding-top: 22px; }
+    .work-cta { padding-top: 28px; }
+    .work-cta-ribbons { height: 204px; }
+    .work-cta-ticker-front { top: 46px; }
+    .work-cta-ticker-back { top: 78px; }
+    .work-cta-copy { padding-top: 18px; }
+    .work-cta-ticker-group { gap: 18px; padding: 12px 12px; }
+    .work-cta-ticker-group span { font-size: 0.78rem; }
     .work-cta-inner {
       grid-template-columns: 1fr;
       min-height: 0;
@@ -1559,23 +1589,69 @@
     </section>
 
     <section class="work-cta" aria-labelledby="workCtaTitle">
-      <div class="work-cta-ticker" aria-hidden="true">
-        <div class="work-cta-ticker-track">
-          <div class="work-cta-ticker-group">
-            <span>Sites web</span><i></i>
-            <span>Applications</span><i></i>
-            <span>Dashboards</span><i></i>
-            <span>Boutiques</span><i></i>
-            <span>Landing pages</span><i></i>
-            <span>UI Design</span><i></i>
+      <div class="work-cta-ribbons" aria-hidden="true">
+        <div class="work-cta-ticker work-cta-ticker-back">
+          <div class="work-cta-ticker-track">
+            <div class="work-cta-ticker-group">
+              <span>Design sur mesure</span><i></i>
+              <span>Code propre</span><i></i>
+              <span>Livraison rapide</span><i></i>
+              <span>Interface claire</span><i></i>
+              <span>Suivi après lancement</span><i></i>
+              <span>Expérience fluide</span><i></i>
+              <span>Design sur mesure</span><i></i>
+              <span>Code propre</span><i></i>
+              <span>Livraison rapide</span><i></i>
+              <span>Interface claire</span><i></i>
+              <span>Suivi après lancement</span><i></i>
+              <span>Expérience fluide</span><i></i>
+            </div>
+            <div class="work-cta-ticker-group">
+              <span>Design sur mesure</span><i></i>
+              <span>Code propre</span><i></i>
+              <span>Livraison rapide</span><i></i>
+              <span>Interface claire</span><i></i>
+              <span>Suivi après lancement</span><i></i>
+              <span>Expérience fluide</span><i></i>
+              <span>Design sur mesure</span><i></i>
+              <span>Code propre</span><i></i>
+              <span>Livraison rapide</span><i></i>
+              <span>Interface claire</span><i></i>
+              <span>Suivi après lancement</span><i></i>
+              <span>Expérience fluide</span><i></i>
+            </div>
           </div>
-          <div class="work-cta-ticker-group">
-            <span>Sites web</span><i></i>
-            <span>Applications</span><i></i>
-            <span>Dashboards</span><i></i>
-            <span>Boutiques</span><i></i>
-            <span>Landing pages</span><i></i>
-            <span>UI Design</span><i></i>
+        </div>
+        <div class="work-cta-ticker work-cta-ticker-front">
+          <div class="work-cta-ticker-track">
+            <div class="work-cta-ticker-group">
+              <span>Sites web</span><i></i>
+              <span>Applications</span><i></i>
+              <span>Dashboards</span><i></i>
+              <span>Boutiques</span><i></i>
+              <span>Landing pages</span><i></i>
+              <span>UI Design</span><i></i>
+              <span>Sites web</span><i></i>
+              <span>Applications</span><i></i>
+              <span>Dashboards</span><i></i>
+              <span>Boutiques</span><i></i>
+              <span>Landing pages</span><i></i>
+              <span>UI Design</span><i></i>
+            </div>
+            <div class="work-cta-ticker-group">
+              <span>Sites web</span><i></i>
+              <span>Applications</span><i></i>
+              <span>Dashboards</span><i></i>
+              <span>Boutiques</span><i></i>
+              <span>Landing pages</span><i></i>
+              <span>UI Design</span><i></i>
+              <span>Sites web</span><i></i>
+              <span>Applications</span><i></i>
+              <span>Dashboards</span><i></i>
+              <span>Boutiques</span><i></i>
+              <span>Landing pages</span><i></i>
+              <span>UI Design</span><i></i>
+            </div>
           </div>
         </div>
       </div>
