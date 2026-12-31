@@ -6,10 +6,11 @@
 <title>Mohamed Bouzayan — Web Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Oswald:wght@500;600;700&family=Phudu:wght@300..900&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Oswald:wght@500;600;700&family=Phudu:wght@300..900&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cursor.css">
 <link rel="stylesheet" href="preloader.css">
 <link rel="stylesheet" href="roster.css">
+<link rel="stylesheet" href="showcase.css">
 <style>
   :root {
     --bg: #0a0a0a;
@@ -24,7 +25,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }
 
   body {
     background: var(--bg);
@@ -919,13 +920,7 @@
     }
   }
 
-  /* ============ HOME WORK PREVIEW ============ */
-  .home-work {
-    background: #ffffff;
-    color: #0a0a0a;
-    padding: clamp(64px, 8vw, 108px) clamp(20px, 4vw, 56px) clamp(56px, 7vw, 88px);
-  }
-  .home-work-kicker,
+  /* ============ HOME CONTACT CTA KICKER (shared marker) ============ */
   .home-cta-kicker {
     display: inline-flex;
     align-items: center;
@@ -937,81 +932,12 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .home-work-kicker { color: #0a0a0a; }
-  .home-work-kicker span,
   .home-cta-kicker span {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
   }
-  .home-work-title {
-    margin: 0 0 clamp(28px, 4vw, 44px);
-    max-width: 12ch;
-    font-family: 'Bricolage Grotesque', var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.4rem, 6vw, 4.6rem);
-    line-height: 0.94;
-    letter-spacing: -0.045em;
-  }
-  .home-work-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .home-work-card {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    min-height: 280px;
-    background: #eceae6;
-    color: #fff;
-  }
-  .home-work-card img {
-    display: block;
-    width: 100%;
-    height: clamp(240px, 32vw, 420px);
-    object-fit: cover;
-    transition: transform 0.6s var(--ease);
-  }
-  .home-work-card:hover img { transform: scale(1.04); }
-  .home-work-meta {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 28px 22px 20px;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.62) 100%);
-  }
-  .home-work-client {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .home-work-name {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
-    line-height: 1;
-  }
-  .home-work-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 28px;
-    padding: 14px 22px;
-    border-radius: 999px;
-    background: #0a0a0a;
-    color: #fff;
-    font-family: 'Inter Tight', var(--font-body);
-    font-weight: 700;
-    font-size: 0.95rem;
-    transition: transform 0.3s var(--ease), background 0.3s var(--ease);
-  }
-  .home-work-more:hover { transform: translateY(-2px); background: var(--accent); }
 
   /* ============ HOME CONTACT CTA ============ */
   .home-cta {
@@ -1072,11 +998,10 @@
   }
 
   @media (max-width: 760px) {
-    .home-work-grid { grid-template-columns: 1fr; }
-    .home-work-card img { height: min(72vw, 420px); }
     .home-cta-btn { width: 100%; justify-content: space-between; }
   }
 </style>
+<link rel="stylesheet" href="work-preview.css?v=kes2">
 <link rel="stylesheet" href="voices.css?v=4">
 <link rel="stylesheet" href="menu-mobile.css?v=scroll1">
 </head>
@@ -1296,43 +1221,49 @@
 </section>
 
 <section class="home-work" id="travaux" aria-labelledby="homeWorkTitle">
-  <p class="home-work-kicker"><span aria-hidden="true"></span>(Mon travail)</p>
-  <h2 class="home-work-title" id="homeWorkTitle">Projets sélectionnés</h2>
-  <div class="home-work-grid">
-    <!-- PROJET 1 — بدّل الصورة، العنوان، الكليان، والرابط -->
-    <a class="home-work-card" href="projets.html">
-      <img src="image/work/01.jpg" alt="Atlas Landing">
-      <span class="home-work-meta">
-        <span class="home-work-client">Atlas Studio</span>
-        <span class="home-work-name">Atlas Landing</span>
-      </span>
-    </a>
-    <!-- PROJET 2 — بدّل الصورة، العنوان، الكليان، والرابط -->
-    <a class="home-work-card" href="projets.html">
-      <img src="image/work/02.jpg" alt="Nexa Board">
-      <span class="home-work-meta">
-        <span class="home-work-client">Nexa</span>
-        <span class="home-work-name">Nexa Board</span>
-      </span>
-    </a>
-    <!-- PROJET 3 — بدّل الصورة، العنوان، الكليان، والرابط -->
-    <a class="home-work-card" href="projets.html">
-      <img src="image/work/03.jpg" alt="Orbit Fit">
-      <span class="home-work-meta">
-        <span class="home-work-client">Orbit</span>
-        <span class="home-work-name">Orbit Fit</span>
-      </span>
-    </a>
-    <!-- PROJET 4 — بدّل الصورة، العنوان، الكليان، والرابط -->
-    <a class="home-work-card" href="projets.html">
-      <img src="image/work/04.jpg" alt="Helio CRM">
-      <span class="home-work-meta">
-        <span class="home-work-client">Helio</span>
-        <span class="home-work-name">Helio CRM</span>
-      </span>
-    </a>
+  <div class="home-work-pin">
+    <div class="home-work-copy">
+      <h2 class="home-work-title" id="homeWorkTitle">
+        <span>Chaque projet</span>
+        <span>raconte une</span>
+        <span>histoire.</span>
+      </h2>
+      <p class="home-work-lead">Du code au service de l'expérience.</p>
+      <a class="home-work-more" href="projets.html">Voir tout →</a>
+    </div>
+
+    <div class="home-work-gallery" id="homeWorkTrack" aria-live="polite">
+      <!-- PROJET 1 — بدّل الصورة والعنوان والرابط -->
+      <a class="home-work-card" href="projets.html" data-index="0">
+        <img src="image/work/01.jpg" alt="Atlas Landing" draggable="false" decoding="async" loading="eager" style="object-position:50% 50%">
+      </a>
+      <!-- PROJET 2 — بدّل الصورة والعنوان والرابط -->
+      <a class="home-work-card" href="projets.html" data-index="1">
+        <img src="image/work/02.jpg" alt="Nexa Board" draggable="false" decoding="async" loading="eager" style="object-position:50% 50%">
+      </a>
+      <!-- PROJET 3 — بدّل الصورة والعنوان والرابط -->
+      <a class="home-work-card" href="projets.html" data-index="2">
+        <img src="image/work/03.jpg" alt="Orbit Fit" draggable="false" decoding="async" loading="eager" style="object-position:50% 50%">
+      </a>
+      <!-- PROJET 4 — بدّل الصورة والعنوان والرابط -->
+      <a class="home-work-card" href="projets.html" data-index="3">
+        <img src="image/work/04.jpg" alt="Helio CRM" draggable="false" decoding="async" loading="eager" style="object-position:50% 50%">
+      </a>
+      <!-- PROJET 5 — بدّل الصورة والعنوان والرابط -->
+      <a class="home-work-card" href="projets.html" data-index="4">
+        <img src="image/work/05.jpg" alt="Maison Store" draggable="false" decoding="async" loading="eager" style="object-position:50% 50%">
+      </a>
+      <!-- PROJET 6 — بدّل الصورة والعنوان والرابط -->
+      <a class="home-work-card" href="projets.html" data-index="5">
+        <img src="image/work/06.jpg" alt="Nova Launch" draggable="false" decoding="async" loading="eager" style="object-position:50% 50%">
+      </a>
+    </div>
+
+    <div class="home-work-progress" aria-hidden="true">
+      <span id="homeWorkProgress"></span>
+    </div>
+    <p class="home-work-count"><span id="homeWorkIndex">01</span>&nbsp;&nbsp;/&nbsp;&nbsp;06</p>
   </div>
-  <a class="home-work-more" href="projets.html">Voir plus →</a>
 </section>
 
 <section class="kxr-root" id="roster" aria-label="Ce que je fais">
@@ -1472,6 +1403,124 @@
       <div class="home-voices-dots" id="voicesDots"></div>
     </div>
   </div>
+</section>
+
+<section class="creative-canvas" id="showcase" aria-label="Showcase animé">
+  <article class="portfolio-frame" id="portfolioFrame">
+    <div class="motion-world" aria-label="Portfolio animé de Mohamed Bouzayan">
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-machine">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Ordinateur portable avec du code" draggable="false">
+      </figure>
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-monolith">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Espace de travail développeur" draggable="false">
+      </figure>
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-portrait">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&amp;fit=crop&amp;w=1000&amp;q=88" alt="Écran de code" draggable="false">
+      </figure>
+
+      <article class="motion-card violet-card card-promise">
+        <span class="promise-one">Du code</span>
+        <span class="promise-two">pensé pour</span>
+        <span class="promise-three">durer.</span>
+        <span class="arrow" aria-hidden="true">↘</span>
+      </article>
+
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-sneaker">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Lignes de code sur fond sombre" draggable="false">
+      </figure>
+
+      <p class="identity-copy" aria-label="Votre vision, votre identité">
+        Votre vision, votre identité
+      </p>
+
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-visor">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="Éditeur de code sur grand écran" draggable="false">
+      </figure>
+
+      <article class="motion-card violet-card card-heading">
+        <div class="typed-heading">
+          <span class="heading-one">Je crée des sites</span>
+          <span class="heading-two">modernes</span>
+        </div>
+        <p>De la maquette Figma au déploiement, chaque détail sert l'expérience.</p>
+        <span class="arrow" aria-hidden="true">↘</span>
+      </article>
+
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-robot">
+        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Code source sur écran" draggable="false">
+      </figure>
+
+      <article class="motion-card violet-card card-stat">
+        <strong class="stat-number">+20</strong>
+        <p class="stat-copy">
+          <span class="stat-line-one">Projets livrés</span>
+          <span class="stat-line-two">avec soin</span>
+          <span class="stat-line-three">et passion.</span>
+        </p>
+        <button type="button" tabindex="-1" data-showcase-contact>Me contacter <span class="arrow" aria-hidden="true">↘</span></button>
+      </article>
+
+      <!-- PLACEHOLDER Unsplash — remplacer par un screenshot du projet réel -->
+      <figure class="motion-card card-drone">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Setup de développement" draggable="false">
+      </figure>
+
+      <figure class="motion-card card-signal">
+        <!-- PLACEHOLDER — remplacer par une vidéo / capture de projet réel -->
+        <video autoplay muted loop playsinline preload="auto" aria-label="Lumière abstraite en mouvement">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        </video>
+        <span class="signal-colour"></span>
+      </figure>
+
+      <figure class="motion-card card-face">
+        <img src="image/about-page/image.png" alt="Portrait de Mohamed Bouzayan" draggable="false">
+      </figure>
+
+      <blockquote class="closing-copy">
+        <span class="closing-one">Je conçois des expériences web</span>
+        <span class="closing-two">soignées, rapides et pensées pour</span>
+        <span class="closing-three">l'utilisateur, du design au</span>
+        <span class="closing-four">déploiement.</span>
+      </blockquote>
+    </div>
+
+    <span class="loop-curtain" aria-hidden="true"></span>
+
+    <header class="top-chrome">
+      <button class="studio-mark" type="button" data-showcase-replay aria-label="Relancer l'animation">
+        MB
+      </button>
+
+      <button class="sequence-dots" type="button" data-showcase-replay aria-label="Relancer l'animation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="contact-line" href="mailto:mohammedbouzi177@gmail.com">mohammedbouzi177@gmail.com</a>
+
+      <button class="menu-button" type="button" data-showcase-menu aria-label="Ouvrir le menu">
+        <i aria-hidden="true">••</i>
+        <span>Menu</span>
+      </button>
+    </header>
+
+    <footer class="bottom-chrome">
+      <strong>Collaboration</strong>
+      <p>
+        Je travaille en étroite collaboration avec chaque client.<br>
+        Vos idées et retours guident un résultat clair et intentionnel.
+      </p>
+      <button type="button" data-showcase-contact>Me contacter <span class="arrow" aria-hidden="true">↘</span></button>
+    </footer>
+  </article>
 </section>
 
 <section class="home-cta" id="contactCta" aria-labelledby="homeCtaTitle">
@@ -1691,8 +1740,8 @@
     if (!navbarEl) return;
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 84;
     const statsSection = document.querySelector('.home-stats-band');
-    const workSection = document.getElementById('travaux');
-    const lightRects = [statsSection, aboutSection, skillsSection, workSection, voicesSection]
+    const showcaseSection = document.getElementById('showcase');
+    const lightRects = [showcaseSection, statsSection, aboutSection, skillsSection, voicesSection]
       .map((el) => el?.getBoundingClientRect())
       .filter(Boolean);
     const inLight = lightRects.some((rect) => isInLightSection(rect, navH));
@@ -1720,5 +1769,7 @@
 <script src="menu.js"></script>
 <script src="voices.js?v=2"></script>
 <script src="roster.js"></script>
+<script src="showcase.js"></script>
+<script src="work-preview.js?v=kes2"></script>
 </body>
 </html>
